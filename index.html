@@ -122,6 +122,27 @@ main{overflow-y:auto}
 .smenu .sug{border:0;background:none;padding:0;margin:0}
 .smenu .sug li{padding:12px 6px;border-radius:0;border-bottom:1px solid var(--line)}
 .smenu .sug li.hd{border:0;padding:12px 6px 6px}
+.seg.per{margin-bottom:16px;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--c1);border:1px solid var(--cb)}
+.seg.per button.on{background:var(--clay);color:#fff;box-shadow:none}
+.avg{background:var(--c1);border:1px solid var(--cb);border-radius:16px;padding:18px 16px}
+.avg .big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.avg .big b{font-family:"Source Serif 4",Georgia,serif;font-weight:500;font-size:44px;line-height:1}
+.avg .big span{color:var(--mute)}
+.avg .diff{font-size:14px;margin:6px 0 14px}
+.avg .m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.avg .m3 b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.avg .m3 span{font-size:13px;color:var(--mute)}
+.chart{position:relative;margin-top:16px;background:var(--c1);border:1px solid var(--cb);border-radius:16px;padding:18px 12px 10px}
+.bars{position:relative;display:flex;align-items:flex-end;gap:3px;height:180px}
+.bars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-width:0}
+.bars .b i{display:block;background:var(--clay);border-radius:4px 4px 0 0;min-height:2px}
+.bars .b.e i{background:var(--line)}
+.bars .b.o i{background:#e5484d}
+.gl{position:absolute;left:0;right:0;border-top:2px dashed var(--mute);pointer-events:none}
+.gl span{position:absolute;right:0;top:-20px;font-size:12px;color:var(--mute);background:var(--c1);padding:0 4px}
+.lbl{display:flex;gap:3px;margin-top:6px}
+.lbl span{flex:1;text-align:center;font-size:11px;color:var(--mute);min-width:0;overflow:hidden;white-space:nowrap}
+.cnote{color:var(--mute);font-size:13px;margin:10px 2px 0}
 .search{position:relative;display:flex;align-items:center;margin-top:12px;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--c1)}
 .search:focus-within{border-color:var(--acc)}
 .search>svg{width:20px;height:20px;margin:0 4px 0 14px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;flex:none}
@@ -188,6 +209,7 @@ main{overflow-y:auto}
       <button class="act" data-go="kcal-eintragen" style="--k:#34c759"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#34c759"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="tx"><b>Lebensmittel eintragen</b><small>Was hast du heute gegessen?</small></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
       <button class="act" data-go="kcal-rezepte" style="--k:#ffb020"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 3.5A1.5 1.5 0 0 1 6.5 2H19v17H6.5A1.5 1.5 0 0 0 5 20.5z" fill="#ff9f1c"/><path d="M5 20.5A1.5 1.5 0 0 1 6.5 19H19v3H6.5A1.5 1.5 0 0 1 5 20.5z" fill="#fff4dd"/><rect x="8.5" y="6" width="7" height="4.5" rx="1" fill="#fff4dd"/><circle cx="12" cy="8.25" r="1.2" fill="#e5484d"/></svg></span><span class="tx"><b>Rezepte speichern</b><small>Deine Gerichte griffbereit</small></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
       <button class="act" data-go="kcal-verbrauch" style="--k:#ff6b3d"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22.5c4.4 0 7.5-3 7.5-7.5 0-3.8-2.4-6.5-4.3-8.6.2 2.4-.9 4-2.1 4.7C13.1 7.6 11 4 7.8 1.5c.5 3.7-1.6 6.3-3 8.4-.8 1.3-1.3 2.9-1.3 5.1 0 4.5 3.3 7.5 8.5 7.5z" fill="#ff5a1f"/><path d="M12 22.5c-2 0-3.5-1.5-3.5-3.6 0-2 1.7-3.4 3.5-5.5 1.8 2.1 3.5 3.5 3.5 5.5 0 2.1-1.5 3.6-3.5 3.6z" fill="#ffd23f"/></svg></span><span class="tx"><b>Kalorienverbrauch berechnen</b><small>Wie viel brauchst du am Tag?</small></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="act" data-go="kcal-schnitt" style="--k:#ffb020"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="4.2" height="9" rx="1" fill="#ffb020"/><rect x="9.9" y="7" width="4.2" height="14" rx="1" fill="#ff6b3d"/><rect x="16.8" y="10" width="4.2" height="11" rx="1" fill="#e5484d"/><path d="M2.5 9.5h19" stroke="#a6a39a" stroke-width="1.4" stroke-dasharray="2 2"/></svg></span><span class="tx"><b>Durchschnitt ausrechnen</b><small>Woche, Monat und Jahr im Überblick</small></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
     </div>
   </section>
   <section class="page top" id="p-kcal-eintragen"><button class="back" data-go="kcal" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Kcal</button>
@@ -205,6 +227,13 @@ main{overflow-y:auto}
     <ul class="log" id="log"></ul>
   </section>
   <section class="page" id="p-kcal-rezepte"><button class="back" data-go="kcal" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Kcal</button><h2 class="ph">Rezepte speichern</h2><p>Kommt bald.</p></section>
+  <section class="page top" id="p-kcal-schnitt"><button class="back" data-go="kcal" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Kcal</button>
+    <h2 class="st">Durchschnitt</h2>
+    <div class="seg per" id="per"><button data-r="w" class="on">Woche</button><button data-r="m">Monat</button><button data-r="y">Jahr</button></div>
+    <div class="avg" id="avg"></div>
+    <div class="chart" id="chart"></div>
+    <p class="cnote" id="cnote"></p>
+  </section>
   <section class="page" id="p-kcal-verbrauch"><button class="back" data-go="kcal" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Kcal</button><h2 class="ph">Kalorienverbrauch berechnen</h2><p>Kommt bald.</p></section>
   <section class="page" id="p-training">
     <h1 class="q">Training</h1>
@@ -564,6 +593,39 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border
   });
   $('camX').addEventListener('click',stopCam);
   addEventListener('hashchange',()=>{if(location.hash!=='#kcal-eintragen')stopCam()});
+
+  /* ---------- Durchschnitt ---------- */
+  const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const sumDay=items=>(items||[]).reduce((a,i)=>({k:a.k+i.k,p:a.p+i.p,c:a.c+i.c,f:a.f+i.f}),{k:0,p:0,c:0,f:0});
+  const WD=['So','Mo','Di','Mi','Do','Fr','Sa'],MO=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+  let range='w';
+  const drawAvg=()=>{
+    const log=load(),g=getGoal(),now=new Date();
+    const days=range==='w'?7:range==='m'?30:365;
+    const list=[];for(let i=days-1;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);const it=log[dkey(d)];list.push({d,has:!!(it&&it.length),...sumDay(it)})}
+    const tracked=list.filter(x=>x.has),n=tracked.length;
+    const av=n?tracked.reduce((a,x)=>({k:a.k+x.k/n,p:a.p+x.p/n,c:a.c+x.c/n,f:a.f+x.f/n}),{k:0,p:0,c:0,f:0}):null;
+    const name=range==='w'?'letzte 7 Tage':range==='m'?'letzte 30 Tage':'letzte 12 Monate';
+    if(!av){$('avg').innerHTML=`<div class="big"><b>–</b><span>kcal pro Tag</span></div><p class="diff" style="color:var(--mute)">In diesem Zeitraum hast du noch nichts eingetragen.</p>`}
+    else{
+      const d=g?Math.round(av.k-g.kcal):null;
+      $('avg').innerHTML=`<div class="big"><b>${Math.round(av.k)}</b><span>kcal pro Tag · ${name}</span></div>
+        <p class="diff" style="color:${d==null?'var(--mute)':Math.abs(d)<=100?'#4caf6a':d>0?'#e5484d':'var(--acc)'}">${d==null?'':d===0?'Genau dein Ziel':(d>0?d+' kcal über':(-d)+' kcal unter')+' deinem Ziel von '+g.kcal} </p>
+        <div class="m3"><div><b>${Math.round(av.c)} g</b><span>Kohlenhydrate</span></div><div><b>${Math.round(av.p)} g</b><span>Eiweiß</span></div><div><b>${Math.round(av.f)} g</b><span>Fett</span></div></div>`;
+    }
+    // Balken: Woche/Monat pro Tag, Jahr pro Monat (Durchschnitt der eingetragenen Tage)
+    let bars;
+    if(range==='y'){
+      bars=[];for(let i=11;i>=0;i--){const m=new Date(now.getFullYear(),now.getMonth()-i,1);const ds=list.filter(x=>x.has&&x.d.getMonth()===m.getMonth()&&x.d.getFullYear()===m.getFullYear());bars.push({v:ds.length?ds.reduce((a,x)=>a+x.k,0)/ds.length:0,has:ds.length>0,l:MO[m.getMonth()]})}
+    }else bars=list.map((x,i)=>({v:x.k,has:x.has,l:range==='w'?WD[x.d.getDay()]:(i%5===4||i===list.length-1?String(x.d.getDate()):'')}));
+    const max=Math.max(g?g.kcal*1.15:0,...bars.map(b=>b.v),1);
+    $('chart').innerHTML=`<div class="bars">${g?`<div class="gl" style="bottom:${g.kcal/max*100}%"><span>Ziel ${g.kcal}</span></div>`:''}${bars.map(b=>`<div class="b ${b.has?(g&&b.v>g.kcal*1.05?'o':''):'e'}" title="${Math.round(b.v)} kcal"><i style="height:${b.has?Math.max(b.v/max*100,1.5):1.5}%"></i></div>`).join('')}</div>
+      <div class="lbl">${bars.map(b=>`<span>${b.l}</span>`).join('')}</div>`;
+    $('cnote').textContent=n?`Durchschnitt aus ${n} ${n===1?'Tag':'Tagen'} mit Einträgen. Tage ohne Einträge zählen nicht mit.`:'';
+  };
+  document.querySelectorAll('#per button').forEach(b=>b.addEventListener('click',()=>{range=b.dataset.r;document.querySelectorAll('#per button').forEach(x=>x.classList.toggle('on',x===b));drawAvg()}));
+  addEventListener('hashchange',()=>{if(location.hash==='#kcal-schnitt')drawAvg()});
+  if(location.hash==='#kcal-schnitt')drawAvg();
   render();checkGoal();
 }
 </script>
