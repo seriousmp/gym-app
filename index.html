@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1d3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Gym App</title>
+<meta name="claude:search" content="Eine schlichte Sport- und Gym-App fürs Handy mit Startbildschirm. Beim Start erscheint kurz eine Begrüßung je nach Tageszeit, danach fragt das Home-Menü „Was willst du tun?“ mit Buttons zum Kalorien- und Trainings-Tracken. Im Kalorien-Bereich gibt es Karten für Lebensmittel eintragen, Rezepte speichern und Kalorienverbrauch berechnen. Unten eine Navigationsleiste mit Symbolen für Home, Kalorien-Tracker, Trainingsplan und Einstellungen; das Zahnrad öffnet ein kleines Menü zum Umschalten zwischen dunklem und hellem Modus. Dunkles Navyblau oder Weiß und Grau, ähnlich einer Fitness-Tracker-App.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Gym App">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f1d3a;--bar:#0a1530;--ink:#f3f5fa;--mute:#8e9ab8;--line:#1f2f55;--acc:#6ea8ff;--c1:#1a2c55;--c2:#142347;--cb:rgba(255,255,255,.07);--sh:rgba(0,0,0,.6);--icb:rgba(110,168,255,.14);--glow:rgba(110,168,255,.13);--pop:#16264a}
+:root.light{color-scheme:light;--bg:#f2f3f5;--bar:#ffffff;--ink:#16181d;--mute:#7a7f8a;--line:#e1e3e8;--acc:#3d434f;--c1:#ffffff;--c2:#fafafb;--cb:#e4e6ea;--sh:rgba(20,24,32,.12);--icb:#eceef1;--glow:rgba(0,0,0,0);--pop:#ffffff}
+body{transition:background .3s,color .3s}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{if(localStorage.getItem('mode')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
+</head>
+<body>
+<style>
+main{position:fixed;inset:0;bottom:calc(72px + env(safe-area-inset-bottom));padding:env(safe-area-inset-top) 24px 0;display:grid;place-items:center}
+.page{display:none;text-align:center;animation:in .35s ease}
+.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.hi{font-size:clamp(30px,8vw,48px);font-weight:700;line-height:1.08;margin:0}
+.wb{font-size:18px;color:var(--mute);margin:10px 0 0}
+.q{font-size:clamp(28px,7.5vw,40px);font-weight:700;line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+.q+.acts{margin-top:32px}
+.acts{display:grid;gap:14px;width:min(360px,86vw);margin:0 auto}
+.act{display:flex;align-items:center;gap:16px;padding:16px 18px;min-height:84px;border-radius:20px;border:1px solid var(--cb);background:linear-gradient(180deg,var(--c1),var(--c2));box-shadow:0 10px 30px -12px var(--sh);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:transform .15s,background .2s}
+.act:active{transform:scale(.98)}
+.act:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ic{flex:none;width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--k,var(--acc)) 18%,transparent);display:grid;place-items:center;color:var(--k,var(--acc))}
+.ic svg{width:30px;height:30px}
+.tx{flex:1;display:grid;gap:2px}
+.tx b{font-size:18px;font-weight:700}
+.tx small{font-size:14px;color:var(--mute)}
+.ar{flex:none;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main::before{content:"";position:absolute;left:50%;top:38%;width:520px;height:520px;transform:translate(-50%,-50%);background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none}
+.page{position:relative}
+.back{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:12px;display:flex;align-items:center;gap:2px;height:44px;padding:0 14px 0 6px;border:0;border-radius:12px;background:none;color:var(--acc);font:500 16px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
+.back svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.back:focus-visible{outline:2px solid var(--acc)}
+#splash{position:fixed;inset:0;z-index:10;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .5s ease}
+#splash.out{opacity:0;pointer-events:none}
+.page.top .back{position:absolute;top:12px;left:-12px}
+.page.top{align-self:start;width:min(480px,100%);text-align:left;padding:72px 0 32px}
+main{overflow-y:auto}
+.st{font-size:30px;font-weight:700;margin:0 0 14px}
+.st2{font-size:20px;font-weight:700;margin:28px 0 10px}
+.sum{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:8px}
+.sum div{background:linear-gradient(180deg,var(--c1),var(--c2));border:1px solid var(--cb);border-radius:16px;padding:12px 10px}
+.sum b{display:block;font-size:20px;line-height:1.1}
+.sum span{font-size:12.5px;color:var(--mute)}
+.sum div:first-child b{color:#ff6b3d;font-size:24px}
+.scanbox{margin-top:18px}
+.scanbtn{width:100%;height:60px;border:0;border-radius:18px;background:#34c759;color:#fff;font:700 18px "Hanken Grotesk",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.scanbtn svg{width:26px;height:26px}
+.scanbtn:active{transform:scale(.98)}
+.cam{position:relative;margin-top:12px;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/3}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.frame{position:absolute;inset:28% 12%;border:3px solid #34c759;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer}
+.manual{display:flex;gap:8px;margin-top:12px}
+.manual input{flex:1;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--c2);color:var(--ink);font:16px "Hanken Grotesk",system-ui,sans-serif;padding:0 14px}
+.manual button,.add{height:48px;padding:0 18px;border:0;border-radius:14px;background:var(--c1);border:1px solid var(--cb);color:var(--ink);font:600 16px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
+.msg{min-height:1.5em;margin:8px 2px 0;color:var(--mute);font-size:14px}
+.prod{margin-top:6px;background:linear-gradient(180deg,var(--c1),var(--c2));border:1px solid var(--cb);border-radius:20px;padding:16px;box-shadow:0 10px 30px -12px var(--sh)}
+.ph2{display:flex;gap:12px;align-items:center}
+.ph2 img{width:56px;height:56px;object-fit:contain;border-radius:10px;background:#fff;flex:none}
+.ph2 b{font-size:18px;display:block;line-height:1.2}
+.ph2 small{color:var(--mute)}
+.nut{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:14px 0;font-size:15px}
+.nut span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+.nut .h{color:var(--mute);font-size:13px}
+.amt{display:flex;gap:8px;align-items:center}
+.amt input{width:96px;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Hanken Grotesk",system-ui,sans-serif;padding:0 12px}
+.amt .add{flex:1;background:#34c759;color:#fff;border:0}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.log li{display:flex;align-items:center;gap:10px;background:var(--c2);border:1px solid var(--cb);border-radius:14px;padding:10px 6px 10px 14px}
+.log li div{flex:1}
+.log li small{color:var(--mute);display:block}
+.log li b{font-variant-numeric:tabular-nums}
+.log button{width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer}
+.empty{color:var(--mute);font-size:15px}
+.ph{font-size:28px;font-weight:700;margin:0}
+.ph+p{color:var(--mute);margin:8px 0 0}
+</style>
+<div id="splash"><div><h1 class="hi" id="greet">Hallo</h1><p class="wb">Willkommen zurück.</p></div></div>
+<main>
+  <section class="page on" id="p-home">
+    <h1 class="q">Was willst du tun?</h1>
+    <div class="acts">
+      <button class="act" data-go="kcal" style="--k:#ff5a5f"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7.6c-1.7-1.3-5-1.7-6.8.4C3.1 10.3 3.6 14.6 5.6 17.8c1.4 2.4 3.1 4 4.9 3.5.6-.2 1-.4 1.5-.4s.9.2 1.5.4c1.8.5 3.5-1.1 4.9-3.5 2-3.2 2.4-7.5-.3-9.8-1.8-2.1-4.4-1.7-6.1-.4z" fill="#e5352f"/><path d="M8.2 10.2c-1.3.4-2 1.9-1.8 3.3" stroke="#ff9a92" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M12 7.8c0-2.2.6-3.8 1.9-4.8" stroke="#7a4a24" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M13.2 5.2c1.4-2 3.6-2.6 5.6-2-.6 2.1-2.8 3.3-5.6 2z" fill="#3fb950"/></svg></span><span class="tx"><b>Kcal tracken</b><small>Mahlzeiten eintragen</small></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="act" data-go="training" style="--k:#ff9f1c"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5.5" y="10.8" width="13" height="2.4" rx="1" fill="#c9ced8"/><rect x="2.8" y="6.5" width="3.6" height="11" rx="1.2" fill="#5b6b8f"/><rect x="17.6" y="6.5" width="3.6" height="11" rx="1.2" fill="#5b6b8f"/><rect x="1" y="9" width="2.4" height="6" rx=".9" fill="#ff8a1f"/><rect x="20.6" y="9" width="2.4" height="6" rx=".9" fill="#ff8a1f"/></svg></span><span class="tx"><b>Training tracken</b><small>Sätze und Gewichte festhalten</small></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+  </section>
+  <section class="page" id="p-kcal">
+    <h1 class="q">Kalorien</h1>
+    <div class="acts">
+      <button class="act" data-go="kcal-eintragen" style="--k:#34c759"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#34c759"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="tx"><b>Lebensmittel eintragen</b><small>Was hast du heute gegessen?</small></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="act" data-go="kcal-rezepte" style="--k:#ffb020"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 3.5A1.5 1.5 0 0 1 6.5 2H19v17H6.5A1.5 1.5 0 0 0 5 20.5z" fill="#ff9f1c"/><path d="M5 20.5A1.5 1.5 0 0 1 6.5 19H19v3H6.5A1.5 1.5 0 0 1 5 20.5z" fill="#fff4dd"/><rect x="8.5" y="6" width="7" height="4.5" rx="1" fill="#fff4dd"/><circle cx="12" cy="8.25" r="1.2" fill="#e5484d"/></svg></span><span class="tx"><b>Rezepte speichern</b><small>Deine Gerichte griffbereit</small></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="act" data-go="kcal-verbrauch" style="--k:#ff6b3d"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22.5c4.4 0 7.5-3 7.5-7.5 0-3.8-2.4-6.5-4.3-8.6.2 2.4-.9 4-2.1 4.7C13.1 7.6 11 4 7.8 1.5c.5 3.7-1.6 6.3-3 8.4-.8 1.3-1.3 2.9-1.3 5.1 0 4.5 3.3 7.5 8.5 7.5z" fill="#ff5a1f"/><path d="M12 22.5c-2 0-3.5-1.5-3.5-3.6 0-2 1.7-3.4 3.5-5.5 1.8 2.1 3.5 3.5 3.5 5.5 0 2.1-1.5 3.6-3.5 3.6z" fill="#ffd23f"/></svg></span><span class="tx"><b>Kalorienverbrauch berechnen</b><small>Wie viel brauchst du am Tag?</small></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+  </section>
+  <section class="page top" id="p-kcal-eintragen"><button class="back" data-go="kcal" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Kcal</button>
+    <h2 class="st">Heute</h2>
+    <div class="sum" id="sum"></div>
+    <div class="scanbox">
+      <button class="scanbtn" id="scanBtn"><svg viewBox="0 0 24 24"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M7 8v8M10 8v8M12.5 8v8M15 8v8M17 8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Barcode scannen</button>
+      <div class="cam" id="cam" hidden><video id="vid" playsinline muted></video><div class="frame"></div><button class="x" id="camX" aria-label="Scanner schließen">✕</button></div>
+      <form class="manual" id="manual"><input id="code" inputmode="numeric" placeholder="Barcode eintippen" autocomplete="off"><button>Suchen</button></form>
+      <p class="msg" id="msg"></p>
+    </div>
+    <div class="prod" id="prod" hidden></div>
+    <h3 class="st2">Gegessen</h3>
+    <ul class="log" id="log"></ul>
+  </section>
+  <section class="page" id="p-kcal-rezepte"><button class="back" data-go="kcal" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Kcal</button><h2 class="ph">Rezepte speichern</h2><p>Kommt bald.</p></section>
+  <section class="page" id="p-kcal-verbrauch"><button class="back" data-go="kcal" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Kcal</button><h2 class="ph">Kalorienverbrauch berechnen</h2><p>Kommt bald.</p></section>
+  <section class="page" id="p-training">
+    <h1 class="q">Training</h1>
+    <div class="acts">
+      <button class="act" data-go="training-start" style="--k:#34c759"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#34c759"/><path d="M10 7.8v8.4l6.6-4.2z" fill="#fff"/></svg></span><span class="tx"><b>Training starten</b><small>Leg direkt los</small></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="act" data-go="training-plaene" style="--k:#4f8cff"><span class="ic"><svg viewBox="0 0 24 24"><path d="m15.2 3.8 5 5L9 20H4v-5z" fill="#ffc83d"/><path d="m15.2 3.8 1.6-1.6a1.5 1.5 0 0 1 2.1 0l2.9 2.9a1.5 1.5 0 0 1 0 2.1l-1.6 1.6z" fill="#ff7aa8"/><path d="M4 15v5h5z" fill="#f2d3a8"/><path d="M4 18.2V20h1.8z" fill="#3a3f4a"/><path d="m13.6 5.4 5 5" stroke="#d9a21b" stroke-width="1.2"/></svg></span><span class="tx"><b>Trainingspläne bearbeiten</b><small>Übungen, Sätze, Wiederholungen</small></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="act" data-go="training-fortschritt" style="--k:#b57bff"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="13" width="4.2" height="8" rx="1" fill="#4f8cff"/><rect x="9.9" y="9" width="4.2" height="12" rx="1" fill="#34c759"/><rect x="16.8" y="4" width="4.2" height="17" rx="1" fill="#b57bff"/><path d="M3 2.5v19h19" stroke="#8f9bb3" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></span><span class="tx"><b>Durchschnitt und Fortschritte</b><small>Sieh, wie du stärker wirst</small></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+  </section>
+  <section class="page" id="p-training-start"><button class="back" data-go="training" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Training</button><h2 class="ph">Training starten</h2><p>Kommt bald.</p></section>
+  <section class="page" id="p-training-plaene"><button class="back" data-go="training" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Training</button><h2 class="ph">Trainingspläne bearbeiten</h2><p>Kommt bald.</p></section>
+  <section class="page" id="p-training-fortschritt"><button class="back" data-go="training" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Training</button><h2 class="ph">Durchschnitt und Fortschritte</h2><p>Kommt bald.</p></section>
+</main>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bar);border-top:1px solid var(--line);padding:0 12px env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav button{height:72px;background:none;border:0;color:var(--k);opacity:.8;display:grid;place-items:center;cursor:pointer;font:inherit}
+nav button svg{width:28px;height:28px;transition:transform .2s}
+nav button{transition:opacity .2s}
+nav button.on,nav button.open{opacity:1}
+nav button.on svg,nav button.open svg{transform:scale(1.2)}
+nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border-radius:12px}
+</style>
+<nav>
+  <button style="--k:#4f8cff" data-p="home" aria-label="Home" class="on"><svg viewBox="0 0 24 24"><path d="M12 2.6 1.8 11.2a1 1 0 0 0 1.3 1.5L12 5.3l8.9 7.4a1 1 0 0 0 1.3-1.5z" fill="#e5484d"/><path d="M4.5 11.4 12 5.3l7.5 6.1V21a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z" fill="#f4e4c8"/><rect x="9.6" y="14.5" width="4.8" height="7.5" rx=".8" fill="#9a5b2e"/><rect x="15.3" y="12" width="2.6" height="2.6" rx=".4" fill="#6ec1ff"/><rect x="6.1" y="12" width="2.6" height="2.6" rx=".4" fill="#6ec1ff"/></svg></button>
+  <button style="--k:#ff5a5f" data-p="kcal" aria-label="Kalorien-Tracker"><svg viewBox="0 0 24 24"><path d="M12 7.6c-1.7-1.3-5-1.7-6.8.4C3.1 10.3 3.6 14.6 5.6 17.8c1.4 2.4 3.1 4 4.9 3.5.6-.2 1-.4 1.5-.4s.9.2 1.5.4c1.8.5 3.5-1.1 4.9-3.5 2-3.2 2.4-7.5-.3-9.8-1.8-2.1-4.4-1.7-6.1-.4z" fill="#e5352f"/><path d="M8.2 10.2c-1.3.4-2 1.9-1.8 3.3" stroke="#ff9a92" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M12 7.8c0-2.2.6-3.8 1.9-4.8" stroke="#7a4a24" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M13.2 5.2c1.4-2 3.6-2.6 5.6-2-.6 2.1-2.8 3.3-5.6 2z" fill="#3fb950"/></svg></button>
+  <button style="--k:#ff9f1c" data-p="training" aria-label="Trainingsplan"><svg viewBox="0 0 24 24"><rect x="5.5" y="10.8" width="13" height="2.4" rx="1" fill="#c9ced8"/><rect x="2.8" y="6.5" width="3.6" height="11" rx="1.2" fill="#5b6b8f"/><rect x="17.6" y="6.5" width="3.6" height="11" rx="1.2" fill="#5b6b8f"/><rect x="1" y="9" width="2.4" height="6" rx=".9" fill="#ff8a1f"/><rect x="20.6" y="9" width="2.4" height="6" rx=".9" fill="#ff8a1f"/></svg></button>
+  <button style="--k:#a78bfa" id="gear" aria-label="Einstellungen" aria-expanded="false" aria-controls="pop"><svg viewBox="0 0 24 24"><path fill="#8b7cf6" fill-rule="evenodd" d="M10.3 1.8h3.4l.5 2.6a8 8 0 0 1 2 .8l2.2-1.5 2.4 2.4-1.5 2.2a8 8 0 0 1 .8 2l2.6.5v3.4l-2.6.5a8 8 0 0 1-.8 2l1.5 2.2-2.4 2.4-2.2-1.5a8 8 0 0 1-2 .8l-.5 2.6h-3.4l-.5-2.6a8 8 0 0 1-2-.8l-2.2 1.5-2.4-2.4 1.5-2.2a8 8 0 0 1-.8-2l-2.6-.5v-3.4l2.6-.5a8 8 0 0 1 .8-2L3.2 6.1l2.4-2.4 2.2 1.5a8 8 0 0 1 2-.8zM12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z"/><circle cx="12" cy="12" r="2.2" fill="#d9d2ff"/></svg></button>
+</nav>
+<style>
+#pop{position:fixed;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));width:220px;background:var(--pop);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px -12px var(--sh);padding:8px;opacity:0;transform:translateY(8px) scale(.97);transform-origin:bottom right;pointer-events:none;transition:opacity .18s,transform .18s;z-index:5}
+#pop.open{opacity:1;transform:none;pointer-events:auto}
+#pop p{margin:4px 8px 8px;font-size:13px;color:var(--mute)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border-radius:12px;padding:4px}
+.seg button{height:44px;border:0;border-radius:9px;background:none;color:var(--mute);font:500 15px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
+.seg button.on{background:var(--c1);color:var(--ink);box-shadow:0 2px 8px -2px var(--sh)}
+.seg button:focus-visible{outline:2px solid var(--acc)}
+</style>
+<div id="pop" role="dialog" aria-label="Einstellungen">
+  <p>Darstellung</p>
+  <div class="seg"><button data-m="dark">Dunkel</button><button data-m="light">Hell</button></div>
+</div>
+
+<script>
+{
+  const greet=()=>{
+    const h=new Date().getHours();
+    const t=h>=5&&h<11?'Guten Morgen':h>=11&&h<17?'Guten Mittag':'Guten Abend';
+    document.getElementById('greet').textContent=t;
+  };
+  greet();
+  const sp=document.getElementById('splash');
+  const hide=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)};
+  const tm=setTimeout(hide,2000);
+  sp.addEventListener('click',()=>{clearTimeout(tm);hide()});
+
+  const show=p=>{
+    if(!document.getElementById('p-'+p))p='home';
+    const top=p.split('-')[0];
+    document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
+    document.querySelectorAll('nav button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===top));
+  };
+  const root=document.documentElement,pop=document.getElementById('pop'),gear=document.getElementById('gear');
+  const meta=document.querySelector('meta[name=theme-color]');
+  const mode=m=>{
+    root.classList.toggle('light',m==='light');
+    meta.content=m==='light'?'#f2f3f5':'#0f1d3a';
+    document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+    try{localStorage.setItem('mode',m)}catch(e){}
+  };
+  let saved='dark';try{saved=localStorage.getItem('mode')||'dark'}catch(e){}
+  mode(saved);
+  document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>mode(b.dataset.m)));
+  const setPop=o=>{pop.classList.toggle('open',o);gear.classList.toggle('open',o);gear.setAttribute('aria-expanded',o)};
+  gear.addEventListener('click',e=>{e.stopPropagation();setPop(!pop.classList.contains('open'))});
+  document.addEventListener('click',e=>{if(!pop.contains(e.target))setPop(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape')setPop(false)});
+
+  document.querySelectorAll('nav button[data-p]').forEach(b=>b.addEventListener('click',()=>{
+    const p=b.dataset.p;
+    if(location.hash!=='#'+p)location.hash=p;else show(p);
+  }));
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.go}));
+  addEventListener('hashchange',()=>show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+
+  /* ---------- Kcal: Scanner, Open Food Facts, Tagesliste ---------- */
+  const $=id=>document.getElementById(id);
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  const load=()=>{try{return JSON.parse(localStorage.getItem('log')||'{}')}catch(e){return {}}};
+  const save=l=>{try{localStorage.setItem('log',JSON.stringify(l))}catch(e){}};
+  const r1=n=>(Math.round(n*10)/10).toLocaleString('de-DE');
+  const msg=t=>{$('msg').textContent=t||''};
+
+  const render=()=>{
+    const items=load()[today()]||[];
+    const t=items.reduce((a,i)=>({k:a.k+i.k,p:a.p+i.p,c:a.c+i.c,f:a.f+i.f}),{k:0,p:0,c:0,f:0});
+    $('sum').innerHTML=[[Math.round(t.k),'kcal'],[Math.round(t.p)+' g','Eiweiß'],[Math.round(t.c)+' g','Kohlenhydr.'],[Math.round(t.f)+' g','Fett']]
+      .map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+    $('log').innerHTML=items.length?items.map((i,n)=>`<li><div>${esc(i.n)}<small>${i.g} g · ${r1(i.p)} g Eiweiß</small></div><b>${Math.round(i.k)} kcal</b><button data-del="${n}" aria-label="Entfernen">✕</button></li>`).join(''):'<li class="empty" style="background:none;border:0;padding:0">Noch nichts eingetragen.</li>';
+  };
+  $('log').addEventListener('click',e=>{
+    const b=e.target.closest('[data-del]');if(!b)return;
+    const l=load(),d=today();(l[d]=l[d]||[]).splice(+b.dataset.del,1);save(l);render();
+  });
+
+  let cur=null;
+  const showProd=(code,p)=>{
+    const n=p.nutriments||{};
+    let kcal=n['energy-kcal_100g'];if(kcal==null&&n['energy-kj_100g']!=null)kcal=n['energy-kj_100g']/4.184;
+    const v=k=>Number(n[k+'_100g'])||0;
+    cur={code,name:(p.product_name_de||p.product_name||'Unbekanntes Produkt')+(p.brands?' ('+p.brands.split(',')[0]+')':''),k:Number(kcal)||0,p:v('proteins'),c:v('carbohydrates'),f:v('fat')};
+    const rows=[['Kalorien',Math.round(cur.k)+' kcal'],['Eiweiß',r1(cur.p)+' g'],['Kohlenhydrate',r1(cur.c)+' g'],['davon Zucker',r1(v('sugars'))+' g'],['Fett',r1(cur.f)+' g'],['davon gesättigt',r1(v('saturated-fat'))+' g'],['Ballaststoffe',r1(v('fiber'))+' g'],['Salz',r1(v('salt'))+' g']];
+    const portion=Number(p.serving_quantity)||100;
+    $('prod').innerHTML=`<div class="ph2">${p.image_front_small_url?`<img src="${esc(p.image_front_small_url)}" alt="">`:''}<div><b>${esc(cur.name)}</b><small>Barcode ${esc(code)}</small></div></div>
+      <div class="nut"><span class="h">pro 100 g</span><span></span>${rows.map(([a,b])=>`<span>${a}</span><span>${b}</span>`).join('')}</div>
+      <div class="amt"><input id="grams" type="number" inputmode="decimal" min="1" value="${portion}" aria-label="Menge in Gramm"><span>g</span><button class="add" id="addBtn">Hinzufügen</button></div>
+      <p class="msg" id="calc"></p>`;
+    $('prod').hidden=false;
+    const upd=()=>{const g=Number($('grams').value)||0;$('calc').textContent=`= ${Math.round(cur.k*g/100)} kcal · ${r1(cur.p*g/100)} g Eiweiß`};
+    $('grams').addEventListener('input',upd);upd();
+    $('addBtn').addEventListener('click',()=>{
+      const g=Number($('grams').value)||0;if(g<=0)return;
+      const l=load(),d=today();(l[d]=l[d]||[]).push({n:cur.name,g,k:cur.k*g/100,p:cur.p*g/100,c:cur.c*g/100,f:cur.f*g/100});
+      save(l);render();$('prod').hidden=true;msg('Eingetragen ✓');
+    });
+    $('prod').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+
+  const lookup=async code=>{
+    code=String(code).replace(/\D/g,'');if(!code)return;
+    msg('Suche Produkt …');$('prod').hidden=true;
+    try{
+      const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,product_name_de,brands,nutriments,serving_quantity,image_front_small_url`);
+      const j=await r.json();
+      if(j.status!==1||!j.product){msg('Produkt nicht gefunden. Prüf den Barcode oder versuch es nochmal.');return}
+      msg('');showProd(code,j.product);
+    }catch(e){msg('Keine Verbindung zur Produktdatenbank. Bist du online?')}
+  };
+  $('manual').addEventListener('submit',e=>{e.preventDefault();lookup($('code').value)});
+
+  /* Kamera: BarcodeDetector (Android) oder ZXing (iPhone) */
+  let stream=null,zx=null,loop=0;
+  const stopCam=()=>{
+    cancelAnimationFrame(loop);
+    if(zx){try{zx.reset()}catch(e){}zx=null}
+    if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+    $('cam').hidden=true;
+  };
+  const hit=code=>{stopCam();if(navigator.vibrate)navigator.vibrate(60);$('code').value=code;lookup(code)};
+  const loadZX=()=>new Promise((ok,no)=>{
+    if(window.ZXing)return ok();
+    const sc=document.createElement('script');sc.src='https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc);
+  });
+  $('scanBtn').addEventListener('click',async()=>{
+    msg('');$('prod').hidden=true;
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg('Kamera hier nicht verfügbar. Tipp den Barcode unten ein.');return}
+    $('cam').hidden=false;const vid=$('vid');
+    try{
+      if('BarcodeDetector' in window){
+        const det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});
+        stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+        vid.srcObject=stream;await vid.play();
+        const tick=async()=>{
+          if(!stream)return;
+          try{const c=await det.detect(vid);if(c.length){hit(c[0].rawValue);return}}catch(e){}
+          loop=requestAnimationFrame(tick);
+        };tick();
+      }else{
+        msg('Scanner wird geladen …');await loadZX();msg('');
+        const hints=new Map();hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.EAN_13,ZXing.BarcodeFormat.EAN_8,ZXing.BarcodeFormat.UPC_A,ZXing.BarcodeFormat.UPC_E]);
+        zx=new ZXing.BrowserMultiFormatReader(hints);
+        await zx.decodeFromConstraints({video:{facingMode:'environment'}},vid,(res)=>{if(res)hit(res.getText())});
+      }
+    }catch(e){stopCam();msg('Kamera konnte nicht gestartet werden. Erlaube den Kamerazugriff oder tipp den Barcode ein.')}
+  });
+  $('camX').addEventListener('click',stopCam);
+  addEventListener('hashchange',()=>{if(location.hash!=='#kcal-eintragen')stopCam()});
+  render();
+}
+</script>
+</body>
+</html>
