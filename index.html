@@ -104,6 +104,18 @@ main{overflow-y:auto}
 .cam video{width:100%;height:100%;object-fit:cover;display:block}
 .frame{position:absolute;inset:28% 12%;border:3px solid #d97757;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer}
+.sfake{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--c1);color:var(--mute);font:16px Inter,system-ui,sans-serif;padding:0 14px;cursor:pointer;text-align:left}
+.sfake svg{width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;flex:none}
+.smenu{position:fixed;inset:0;z-index:25;background:var(--bg);display:flex;flex-direction:column;animation:in .2s ease}
+.smenu[hidden]{display:none}
+.shead{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px 8px;border-bottom:1px solid var(--line)}
+.shead .search{flex:1;margin:0}
+.sback{width:44px;height:44px;border:0;background:none;color:var(--acc);cursor:pointer;display:grid;place-items:center;flex:none}
+.sback svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sbody{flex:1;overflow-y:auto;padding:8px 16px calc(24px + env(safe-area-inset-bottom))}
+.smenu .sug{border:0;background:none;padding:0;margin:0}
+.smenu .sug li{padding:12px 6px;border-radius:0;border-bottom:1px solid var(--line)}
+.smenu .sug li.hd{border:0;padding:12px 6px 6px}
 .search{position:relative;display:flex;align-items:center;margin-top:12px;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--c1)}
 .search:focus-within{border-color:var(--acc)}
 .search>svg{width:20px;height:20px;margin:0 4px 0 14px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;flex:none}
@@ -168,8 +180,7 @@ main{overflow-y:auto}
     <div class="scanbox">
       <button class="scanbtn" id="scanBtn"><svg viewBox="0 0 24 24"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M7 8v8M10 8v8M12.5 8v8M15 8v8M17 8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Barcode scannen</button>
       <div class="cam" id="cam" hidden><video id="vid" playsinline muted></video><div class="frame"></div><button class="x" id="camX" aria-label="Scanner schließen">✕</button></div>
-      <form class="search" id="search" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Produkt oder Barcode suchen" autocomplete="off" aria-label="Produkt oder Barcode suchen"><button type="button" class="clr" id="qClr" aria-label="Suche leeren" hidden>✕</button></form>
-      <ul class="sug" id="sug" hidden></ul>
+      <button class="sfake" id="sOpen"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Produkt oder Barcode suchen</button>
       <p class="msg" id="msg"></p>
     </div>
     <div class="prod" id="prod" hidden></div>
@@ -190,6 +201,10 @@ main{overflow-y:auto}
   <section class="page" id="p-training-plaene"><button class="back" data-go="training" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Training</button><h2 class="ph">Trainingspläne bearbeiten</h2><p>Kommt bald.</p></section>
   <section class="page" id="p-training-fortschritt"><button class="back" data-go="training" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Training</button><h2 class="ph">Durchschnitt und Fortschritte</h2><p>Kommt bald.</p></section>
 </main>
+<div class="smenu" id="smenu" hidden role="dialog" aria-label="Produktsuche">
+  <div class="shead"><button class="sback" id="sClose" aria-label="Suche schließen"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><form class="search" id="search" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Produkt oder Barcode suchen" autocomplete="off" aria-label="Produkt oder Barcode suchen"><button type="button" class="clr" id="qClr" aria-label="Suche leeren" hidden>✕</button></form></div>
+  <div class="sbody"><ul class="sug" id="sug" hidden></ul><p class="msg" id="smsg"></p></div>
+</div>
 <div class="sheet" id="sheet" hidden><form class="sheetin" id="goalForm">
   <h3 id="sheetT">Dein Tagesziel</h3>
   <p id="sheetP">Leg einmal fest, wie viel du am Tag essen willst. Ändern kannst du das später über das Zahnrad oben rechts.</p>
@@ -375,7 +390,9 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border
       return `<li tabindex="0" data-i="${i}">${p.image_front_small_url?`<img src="${esc(p.image_front_small_url)}" alt="" loading="lazy">`:'<span class="noimg"></span>'}<div><b>${esc(p.product_name_de||p.product_name||'Ohne Namen')}</b><small>${esc((p.brands||'').split(',')[0])}</small></div><span class="k">${k==null?'':k+' kcal'}</span></li>`}).join('');
     $('sug').hidden=false;
   };
-  const pick=p=>{$('sug').hidden=true;$('q').blur();msg('');showProd(p.code,p)};
+  const openS=()=>{$('smenu').hidden=false;$('q').value='';$('qClr').hidden=true;$('q').focus();onInput()};
+  const closeS=()=>{$('smenu').hidden=true;$('q').blur()};
+  const pick=p=>{closeS();msg('');showProd(p.code,p)};
   $('sug').addEventListener('click',e=>{const li=e.target.closest('[data-i]');if(li)pick(shown[+li.dataset.i])});
   $('sug').addEventListener('keydown',e=>{if(e.key==='Enter'){const li=e.target.closest('[data-i]');if(li)pick(shown[+li.dataset.i])}});
 
@@ -404,9 +421,12 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border
   $('qClr').addEventListener('click',()=>{$('q').value='';$('q').focus();onInput()});
   $('search').addEventListener('submit',e=>{
     e.preventDefault();const q=$('q').value.trim();clearTimeout(timer);
-    if(/^\d{6,14}$/.test(q)){$('sug').hidden=true;$('q').blur();lookup(q)}else if(q.length>=2)searchName(q);
+    if(/^\d{6,14}$/.test(q)){closeS();lookup(q)}else if(q.length>=2)searchName(q);
   });
-  document.addEventListener('click',e=>{if(!e.target.closest('#search,#sug'))$('sug').hidden=true});
+  $('sOpen').addEventListener('click',()=>openS());
+  $('sClose').addEventListener('click',closeS);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('smenu').hidden)closeS()});
+  addEventListener('hashchange',closeS);
 
   const lookup=async code=>{
     code=String(code).replace(/\D/g,'');if(!code)return;
