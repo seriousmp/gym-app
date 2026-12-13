@@ -401,13 +401,23 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border
     const my=++seq;
     if(cache.has(q)){showSug(cache.get(q),cache.get(q).length?'':'Nichts gefunden');return}
     showSug([],'Suche …');
-    try{
-      const r=await fetch(`https://de.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=15&lc=de&fields=${FIELDS}`);
-      const j=await r.json();
-      const list=(j.products||[]).filter(p=>p.code&&(p.product_name||p.product_name_de)&&kcalOf(p)!=null);
-      cache.set(q,list);
-      if(my===seq)showSug(list,list.length?'':'Nichts gefunden. Probier einen anderen Begriff oder scanne den Barcode.');
-    }catch(e){if(my===seq)showSug([],'Suche gerade nicht möglich. Bist du online?')}
+    const ok=p=>p.code&&(p.product_name||p.product_name_de)&&kcalOf(p)!=null;
+    const norm=p=>({...p,brands:Array.isArray(p.brands)?p.brands.join(', '):p.brands});
+    const get=async url=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}};
+    const tries=[
+      async()=>((await get(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q+' countries_tags:"en:germany"')}&langs=de&page_size=20&fields=${FIELDS}`)).hits||[]),
+      async()=>((await get(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&langs=de&page_size=20&fields=${FIELDS}`)).hits||[]),
+      async()=>((await get(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=20&tagtype_0=countries&tag_contains_0=contains&tag_0=germany&fields=${FIELDS}`)).products||[])
+    ];
+    let list=null,err='';
+    for(const t of tries){
+      try{const res=(await t()).map(norm).filter(ok);if(res.length){list=res;break}list=list||[]}
+      catch(e){err=e.name==='AbortError'?'Zeitüberschreitung':e.message}
+      if(my!==seq)return;
+    }
+    if(my!==seq)return;
+    if(list){cache.set(q,list);showSug(list,list.length?'':'Nichts gefunden. Probier einen anderen Begriff oder scanne den Barcode.')}
+    else showSug([],`Suche gerade nicht möglich (${err||'keine Verbindung'}). Versuch es gleich nochmal.`);
   };
   const onInput=()=>{
     const q=$('q').value.trim();$('qClr').hidden=!q;clearTimeout(timer);
