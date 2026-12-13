@@ -76,10 +76,10 @@ main{overflow-y:auto}
 .macs small{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .cog{position:absolute;top:12px;right:-8px;width:44px;height:44px;border:0;border-radius:12px;background:none;cursor:pointer;display:grid;place-items:center}
 .cog svg{width:26px;height:26px}
-.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:grid;align-items:end;justify-items:center}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
 .sheet[hidden]{display:none}
-.sheetin{width:min(520px,100%);background:var(--bg);border-radius:20px 20px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;box-shadow:0 -10px 40px -10px var(--sh);animation:up .3s ease}
-@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheetin{width:min(440px,100%);background:var(--bg);border-radius:20px;padding:22px 20px;max-height:calc(100vh - 32px);border:1px solid var(--cb);overflow-y:auto;box-shadow:0 -10px 40px -10px var(--sh);animation:up .3s ease}
+@keyframes up{from{transform:scale(.96);opacity:0}}
 .sheetin h3{font-size:24px;margin:0}
 .sheetin>p{color:var(--mute);margin:4px 0 18px;font-size:15px}
 .fld{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
