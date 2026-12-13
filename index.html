@@ -143,6 +143,15 @@ main{overflow-y:auto}
 .lbl{display:flex;gap:3px;margin-top:6px}
 .lbl span{flex:1;text-align:center;font-size:11px;color:var(--mute);min-width:0;overflow:hidden;white-space:nowrap}
 .cnote{color:var(--mute);font-size:13px;margin:10px 2px 0}
+.wform{background:var(--c1);border:1px solid var(--cb);border-radius:16px;padding:18px 16px}
+.wrow{display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
+.wrow input{width:100%;border:0;border-bottom:2px solid var(--line);background:none;color:var(--ink);font:500 48px "Source Serif 4",Georgia,serif;padding:0 0 4px;outline:0}
+.wrow input:focus{border-color:var(--acc)}
+.wrow span{font-size:20px;color:var(--mute)}
+.wdate{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--c2);color:var(--ink);font:16px Inter,system-ui,sans-serif;padding:0 12px;margin-bottom:14px}
+.wsave{width:100%;height:52px;border:0;border-radius:12px;background:var(--clay);color:#fff;font:700 17px Inter,system-ui,sans-serif;cursor:pointer}
+.lchart{width:100%;height:190px;display:block;overflow:visible}
+.lchart text{font:12px Inter,system-ui,sans-serif;fill:var(--mute)}
 .search{position:relative;display:flex;align-items:center;margin-top:12px;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--c1)}
 .search:focus-within{border-color:var(--acc)}
 .search>svg{width:20px;height:20px;margin:0 4px 0 14px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;flex:none}
@@ -201,6 +210,7 @@ main{overflow-y:auto}
     <div class="acts">
       <button class="act" data-go="kcal" style="--k:#ff5a5f"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7.6c-1.7-1.3-5-1.7-6.8.4C3.1 10.3 3.6 14.6 5.6 17.8c1.4 2.4 3.1 4 4.9 3.5.6-.2 1-.4 1.5-.4s.9.2 1.5.4c1.8.5 3.5-1.1 4.9-3.5 2-3.2 2.4-7.5-.3-9.8-1.8-2.1-4.4-1.7-6.1-.4z" fill="#e5352f"/><path d="M8.2 10.2c-1.3.4-2 1.9-1.8 3.3" stroke="#ff9a92" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M12 7.8c0-2.2.6-3.8 1.9-4.8" stroke="#7a4a24" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M13.2 5.2c1.4-2 3.6-2.6 5.6-2-.6 2.1-2.8 3.3-5.6 2z" fill="#3fb950"/></svg></span><span class="tx"><b>Kcal tracken</b><small>Mahlzeiten eintragen</small></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
       <button class="act" data-go="training" style="--k:#ff9f1c"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5.5" y="10.8" width="13" height="2.4" rx="1" fill="#c9ced8"/><rect x="2.8" y="6.5" width="3.6" height="11" rx="1.2" fill="#5b6b8f"/><rect x="17.6" y="6.5" width="3.6" height="11" rx="1.2" fill="#5b6b8f"/><rect x="1" y="9" width="2.4" height="6" rx=".9" fill="#ff8a1f"/><rect x="20.6" y="9" width="2.4" height="6" rx=".9" fill="#ff8a1f"/></svg></span><span class="tx"><b>Training tracken</b><small>Sätze und Gewichte festhalten</small></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="act" data-go="gewicht" style="--k:#2bb3a3"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="4" fill="#2bb3a3"/><path d="M7 9.5a5 5 0 0 1 10 0z" fill="#fff"/><path d="m12 9.5 2.2-3" stroke="#e5484d" stroke-width="1.6" stroke-linecap="round"/><rect x="6" y="14" width="12" height="4" rx="1.2" fill="#1f8a7e"/></svg></span><span class="tx"><b>Gewicht tracken</b><small>Wiegen und Verlauf sehen</small></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
     </div>
   </section>
   <section class="page" id="p-kcal">
@@ -235,6 +245,32 @@ main{overflow-y:auto}
     <p class="cnote" id="cnote"></p>
   </section>
   <section class="page" id="p-kcal-verbrauch"><button class="back" data-go="kcal" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Kcal</button><h2 class="ph">Kalorienverbrauch berechnen</h2><p>Kommt bald.</p></section>
+  <section class="page" id="p-gewicht">
+    <h1 class="q">Gewicht</h1>
+    <div class="acts">
+      <button class="act" data-go="gewicht-eintragen" style="--k:#2bb3a3"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#2bb3a3"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="tx"><b>Gewicht eintragen</b><small>Heute auf der Waage?</small></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="act" data-go="gewicht-schnitt" style="--k:#2bb3a3"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18" stroke="#a6a39a" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="m6 15 4-5 4 3 6-7" stroke="#2bb3a3" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="6" r="1.8" fill="#ffb020"/></svg></span><span class="tx"><b>Durchschnitt</b><small>Woche, Monat und Jahr</small></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+  </section>
+  <section class="page top" id="p-gewicht-eintragen"><button class="back" data-go="gewicht" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Gewicht</button>
+    <h2 class="st">Gewicht eintragen</h2>
+    <form class="wform" id="wForm">
+      <div class="wrow"><input id="wKg" type="number" inputmode="decimal" step="0.1" min="20" max="300" placeholder="0,0" aria-label="Gewicht in kg" required><span>kg</span></div>
+      <label class="fld" for="wDate">Datum</label>
+      <input id="wDate" class="wdate" type="date">
+      <button class="wsave">Speichern</button>
+    </form>
+    <p class="msg" id="wMsg"></p>
+    <h3 class="st2">Verlauf</h3>
+    <ul class="log" id="wLog"></ul>
+  </section>
+  <section class="page top" id="p-gewicht-schnitt"><button class="back" data-go="gewicht" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Gewicht</button>
+    <h2 class="st">Durchschnitt</h2>
+    <div class="seg per" id="wPer"><button data-r="w" class="on">Woche</button><button data-r="m">Monat</button><button data-r="y">Jahr</button></div>
+    <div class="avg" id="wAvg"></div>
+    <div class="chart" id="wChart"></div>
+    <p class="cnote" id="wNote"></p>
+  </section>
   <section class="page" id="p-training">
     <h1 class="q">Training</h1>
     <div class="acts">
@@ -269,7 +305,7 @@ main{overflow-y:auto}
 </form></div>
 
 <style>
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--bar);border-top:1px solid var(--line);padding:0 12px env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bar);border-top:1px solid var(--line);padding:0 12px env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 nav button{height:72px;background:none;border:0;color:var(--k);opacity:.8;display:grid;place-items:center;cursor:pointer;font:inherit}
 nav button svg{width:28px;height:28px;transition:transform .2s}
 nav button{transition:opacity .2s}
@@ -281,6 +317,7 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border
   <button style="--k:#4f8cff" data-p="home" aria-label="Home" class="on"><svg viewBox="0 0 24 24"><path d="M12 2.6 1.8 11.2a1 1 0 0 0 1.3 1.5L12 5.3l8.9 7.4a1 1 0 0 0 1.3-1.5z" fill="#e5484d"/><path d="M4.5 11.4 12 5.3l7.5 6.1V21a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z" fill="#f4e4c8"/><rect x="9.6" y="14.5" width="4.8" height="7.5" rx=".8" fill="#9a5b2e"/><rect x="15.3" y="12" width="2.6" height="2.6" rx=".4" fill="#6ec1ff"/><rect x="6.1" y="12" width="2.6" height="2.6" rx=".4" fill="#6ec1ff"/></svg></button>
   <button style="--k:#ff5a5f" data-p="kcal" aria-label="Kalorien-Tracker"><svg viewBox="0 0 24 24"><path d="M12 7.6c-1.7-1.3-5-1.7-6.8.4C3.1 10.3 3.6 14.6 5.6 17.8c1.4 2.4 3.1 4 4.9 3.5.6-.2 1-.4 1.5-.4s.9.2 1.5.4c1.8.5 3.5-1.1 4.9-3.5 2-3.2 2.4-7.5-.3-9.8-1.8-2.1-4.4-1.7-6.1-.4z" fill="#e5352f"/><path d="M8.2 10.2c-1.3.4-2 1.9-1.8 3.3" stroke="#ff9a92" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M12 7.8c0-2.2.6-3.8 1.9-4.8" stroke="#7a4a24" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M13.2 5.2c1.4-2 3.6-2.6 5.6-2-.6 2.1-2.8 3.3-5.6 2z" fill="#3fb950"/></svg></button>
   <button style="--k:#ff9f1c" data-p="training" aria-label="Trainingsplan"><svg viewBox="0 0 24 24"><rect x="5.5" y="10.8" width="13" height="2.4" rx="1" fill="#c9ced8"/><rect x="2.8" y="6.5" width="3.6" height="11" rx="1.2" fill="#5b6b8f"/><rect x="17.6" y="6.5" width="3.6" height="11" rx="1.2" fill="#5b6b8f"/><rect x="1" y="9" width="2.4" height="6" rx=".9" fill="#ff8a1f"/><rect x="20.6" y="9" width="2.4" height="6" rx=".9" fill="#ff8a1f"/></svg></button>
+  <button style="--k:#2bb3a3" data-p="gewicht" aria-label="Gewicht"><svg viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="4" fill="#2bb3a3"/><path d="M7 9.5a5 5 0 0 1 10 0z" fill="#fff"/><path d="m12 9.5 2.2-3" stroke="#e5484d" stroke-width="1.6" stroke-linecap="round"/><rect x="6" y="14" width="12" height="4" rx="1.2" fill="#1f8a7e"/></svg></button>
   <button style="--k:#a78bfa" id="gear" aria-label="Einstellungen" aria-expanded="false" aria-controls="pop"><svg viewBox="0 0 24 24"><path fill="#8b7cf6" fill-rule="evenodd" d="M10.3 1.8h3.4l.5 2.6a8 8 0 0 1 2 .8l2.2-1.5 2.4 2.4-1.5 2.2a8 8 0 0 1 .8 2l2.6.5v3.4l-2.6.5a8 8 0 0 1-.8 2l1.5 2.2-2.4 2.4-2.2-1.5a8 8 0 0 1-2 .8l-.5 2.6h-3.4l-.5-2.6a8 8 0 0 1-2-.8l-2.2 1.5-2.4-2.4 1.5-2.2a8 8 0 0 1-.8-2l-2.6-.5v-3.4l2.6-.5a8 8 0 0 1 .8-2L3.2 6.1l2.4-2.4 2.2 1.5a8 8 0 0 1 2-.8zM12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z"/><circle cx="12" cy="12" r="2.2" fill="#d9d2ff"/></svg></button>
 </nav>
 <style>
@@ -626,6 +663,61 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border
   document.querySelectorAll('#per button').forEach(b=>b.addEventListener('click',()=>{range=b.dataset.r;document.querySelectorAll('#per button').forEach(x=>x.classList.toggle('on',x===b));drawAvg()}));
   addEventListener('hashchange',()=>{if(location.hash==='#kcal-schnitt')drawAvg()});
   if(location.hash==='#kcal-schnitt')drawAvg();
+
+  /* ---------- Gewicht ---------- */
+  const wLoad=()=>{try{return JSON.parse(localStorage.getItem('weights')||'{}')}catch(e){return {}}};
+  const wSave=w=>{try{localStorage.setItem('weights',JSON.stringify(w))}catch(e){}};
+  const kg=n=>(Math.round(n*10)/10).toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const fmtD=k=>{const [y,m,d]=k.split('-');return `${d}.${m}.${y}`};
+  const wRender=()=>{
+    const w=wLoad(),keys=Object.keys(w).sort().reverse();
+    $('wLog').innerHTML=keys.length?keys.slice(0,60).map((k,i)=>{
+      const prev=keys[i+1],d=prev!=null?w[k]-w[prev]:null;
+      return `<li><div>${kg(w[k])} kg<small>${fmtD(k)}${d==null?'':' · '+(d>0?'+':d<0?'−':'±')+kg(Math.abs(d))+' kg'}</small></div><button data-wedit="${k}" aria-label="Bearbeiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></button><button data-wdel="${k}" aria-label="Entfernen">✕</button></li>`}).join(''):'<li class="empty" style="background:none;border:0;padding:0">Noch kein Gewicht eingetragen.</li>';
+  };
+  $('wLog').addEventListener('click',e=>{
+    const ed=e.target.closest('[data-wedit]'),dl=e.target.closest('[data-wdel]');
+    if(ed){const k=ed.dataset.wedit;$('wDate').value=k;$('wKg').value=wLoad()[k];$('wKg').focus();scrollTo(0,0);document.querySelector('main').scrollTop=0;$('wMsg').textContent='Ändere den Wert und tippe auf Speichern.';return}
+    if(dl){const w=wLoad();delete w[dl.dataset.wdel];wSave(w);wRender()}
+  });
+  $('wForm').addEventListener('submit',e=>{
+    e.preventDefault();const v=Number(String($('wKg').value).replace(',','.'));if(!(v>20&&v<300))return;
+    const k=$('wDate').value||today();const w=wLoad();w[k]=v;wSave(w);
+    $('wKg').value='';$('wMsg').textContent=`${kg(v)} kg für den ${fmtD(k)} gespeichert ✓`;$('wDate').value=today();wRender();
+  });
+  let wRange='w';
+  const wDraw=()=>{
+    const w=wLoad(),now=new Date(),days=wRange==='w'?7:wRange==='m'?30:365;
+    const list=[];for(let i=days-1;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),k=dkey(d);if(w[k]!=null)list.push({d,v:w[k]})}
+    const name=wRange==='w'?'letzte 7 Tage':wRange==='m'?'letzte 30 Tage':'letzte 12 Monate';
+    if(!list.length){$('wAvg').innerHTML=`<div class="big"><b>–</b><span>kg im Schnitt</span></div><p class="diff" style="color:var(--mute)">In diesem Zeitraum hast du noch kein Gewicht eingetragen.</p>`;$('wChart').innerHTML='';$('wNote').textContent='';return}
+    const avg=list.reduce((a,x)=>a+x.v,0)/list.length,ch=list[list.length-1].v-list[0].v;
+    $('wAvg').innerHTML=`<div class="big"><b>${kg(avg)}</b><span>kg im Schnitt · ${name}</span></div>
+      <p class="diff" style="color:var(--mute)">${list.length>1?`Veränderung im Zeitraum: <b style="color:var(--ink)">${ch>0?'+':ch<0?'−':'±'}${kg(Math.abs(ch))} kg</b>`:'Für eine Veränderung brauchst du mindestens zwei Einträge.'}</p>
+      <div class="m3"><div><b>${kg(Math.min(...list.map(x=>x.v)))}</b><span>Niedrigster</span></div><div><b>${kg(Math.max(...list.map(x=>x.v)))}</b><span>Höchster</span></div><div><b>${kg(list[list.length-1].v)}</b><span>Aktuell</span></div></div>`;
+    let pts;
+    if(wRange==='y'){pts=[];for(let i=11;i>=0;i--){const m=new Date(now.getFullYear(),now.getMonth()-i,1);const ds=list.filter(x=>x.d.getMonth()===m.getMonth()&&x.d.getFullYear()===m.getFullYear());pts.push({x:11-i,v:ds.length?ds.reduce((a,x)=>a+x.v,0)/ds.length:null,l:MO[m.getMonth()]})}}
+    else{const start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-(days-1));pts=list.map(x=>({x:Math.round((x.d-start)/864e5),v:x.v}))}
+    const span=wRange==='y'?11:days-1;
+    $('wChart').innerHTML='<svg class="lchart" id="wSvg"></svg>'+(wRange==='y'?`<div class="lbl">${pts.map(p=>`<span>${p.l}</span>`).join('')}</div>`:wRange==='w'?`<div class="lbl">${Array.from({length:7},(_,i)=>`<span>${WD[new Date(now.getFullYear(),now.getMonth(),now.getDate()-6+i).getDay()]}</span>`).join('')}</div>`:'');
+    const svg=$('wSvg'),pv=pts.filter(p=>p.v!=null);
+    const draw=()=>{
+      const W=svg.clientWidth||300,H=190,pl=8,pr=8,pt=14,pb=14;
+      let lo=Math.min(...pv.map(p=>p.v)),hi=Math.max(...pv.map(p=>p.v));if(hi-lo<2){const m=(hi+lo)/2;lo=m-1;hi=m+1}
+      const sx=x=>pl+(span?x/span:0.5)*(W-pl-pr),sy=v=>pt+(1-(v-lo)/(hi-lo))*(H-pt-pb);
+      const path=pv.map((p,i)=>(i?'L':'M')+sx(p.x).toFixed(1)+' '+sy(p.v).toFixed(1)).join(' ');
+      const ar=pv.length>1?path+` L${sx(pv[pv.length-1].x).toFixed(1)} ${H-pb} L${sx(pv[0].x).toFixed(1)} ${H-pb} Z`:'';
+      svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+      svg.innerHTML=`<line x1="0" x2="${W}" y1="${sy(avg)}" y2="${sy(avg)}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${W-4}" y="${sy(avg)-6}" text-anchor="end">Ø ${kg(avg)}</text>
+        ${ar?`<path d="${ar}" fill="#2bb3a3" opacity=".12"/>`:''}<path d="${path}" fill="none" stroke="#2bb3a3" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        ${pv.length<=40?pv.map(p=>`<circle cx="${sx(p.x)}" cy="${sy(p.v)}" r="3.5" fill="var(--c1)" stroke="#2bb3a3" stroke-width="2"/>`).join(''):''}`;
+    };
+    draw();if(!svg._ro){svg._ro=new ResizeObserver(draw);svg._ro.observe(svg)}
+    $('wNote').textContent=`Durchschnitt aus ${list.length} ${list.length===1?'Eintrag':'Einträgen'}.`;
+  };
+  document.querySelectorAll('#wPer button').forEach(b=>b.addEventListener('click',()=>{wRange=b.dataset.r;document.querySelectorAll('#wPer button').forEach(x=>x.classList.toggle('on',x===b));wDraw()}));
+  const wRoute=()=>{if(location.hash==='#gewicht-eintragen'){if(!$('wDate').value)$('wDate').value=today();$('wDate').max=today();wRender()}if(location.hash==='#gewicht-schnitt')wDraw()};
+  addEventListener('hashchange',wRoute);wRoute();
   render();checkGoal();
 }
 </script>
