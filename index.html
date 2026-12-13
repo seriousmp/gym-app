@@ -157,7 +157,17 @@ main{overflow-y:auto}
 .log li div{flex:1}
 .log li small{color:var(--mute);display:block}
 .log li b{font-variant-numeric:tabular-nums}
-.log button{width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer}
+.log button{width:40px;height:44px;border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer;display:grid;place-items:center;flex:none}
+.log button svg{width:20px;height:20px}
+.log li{padding-right:4px}
+#edit{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
+#edit[hidden]{display:none}
+#edit form{width:min(340px,100%);background:var(--pop);border:1px solid var(--line);border-radius:20px;padding:20px;animation:up .2s ease}
+#edit h3{font-size:22px;margin:0 0 2px}
+#edit p{margin:0 0 14px;color:var(--mute);font-size:14px}
+#edit .row{display:flex;align-items:center;gap:10px}
+#edit input{flex:1;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--c2);color:var(--ink);font:600 20px Inter,system-ui,sans-serif;padding:0 14px}
+#edit .res{margin:10px 0 16px;color:var(--mute);font-size:14px;min-height:1.4em}
 .empty{color:var(--mute);font-size:15px}
 .ph{font-size:28px;font-weight:700;margin:0}
 .ph+p{color:var(--mute);margin:8px 0 0}
@@ -207,6 +217,12 @@ main{overflow-y:auto}
   <section class="page" id="p-training-plaene"><button class="back" data-go="training" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Training</button><h2 class="ph">Trainingspläne bearbeiten</h2><p>Kommt bald.</p></section>
   <section class="page" id="p-training-fortschritt"><button class="back" data-go="training" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Training</button><h2 class="ph">Durchschnitt und Fortschritte</h2><p>Kommt bald.</p></section>
 </main>
+<div id="edit" hidden role="dialog" aria-label="Menge bearbeiten"><form id="editF">
+  <h3>Menge ändern</h3><p id="editN"></p>
+  <div class="row"><input id="editG" type="number" inputmode="decimal" min="1" aria-label="Menge in Gramm"><span>g</span></div>
+  <p class="res" id="editR"></p>
+  <div class="sbtns"><button type="button" class="cancel" id="editX">Abbrechen</button><button class="save">Speichern</button></div>
+</form></div>
 <div class="smenu" id="smenu" hidden role="dialog" aria-label="Produktsuche">
   <div class="shead"><button class="sback" id="sClose" aria-label="Suche schließen"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><form class="search" id="search" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Produkt oder Barcode suchen" autocomplete="off" aria-label="Produkt oder Barcode suchen"><button type="button" class="clr" id="qClr" aria-label="Suche leeren" hidden>✕</button></form></div>
   <div class="sbody"><ul class="sug" id="sug" hidden></ul><p class="msg" id="smsg"></p></div>
@@ -347,9 +363,22 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border
         <div><b>${g.kcal}</b><span>Ziel</span></div></div>
         <div class="macs">${[['c','Kohlenhydrate','#ffb020'],['p','Eiweiß','#ff5a5f'],['f','Fett','#4f8cff']].map(([k,n,col])=>`<div><div class="l">${n}</div><div class="bar"><i style="width:${Math.min(t[k]/goalG[k]*100,100)}%;background:${col}"></i></div><small>${Math.round(t[k])} / ${Math.round(goalG[k])} g</small></div>`).join('')}</div>`;
     }
-    $('log').innerHTML=items.length?items.map((i,n)=>`<li><div>${esc(i.n)}<small>${i.g} g · ${r1(i.p)} g Eiweiß</small></div><b>${Math.round(i.k)} kcal</b><button data-del="${n}" aria-label="Entfernen">✕</button></li>`).join(''):'<li class="empty" style="background:none;border:0;padding:0">Noch nichts eingetragen.</li>';
+    $('log').innerHTML=items.length?items.map((i,n)=>`<li><div>${esc(i.n)}<small>${i.g} g · ${r1(i.p)} g Eiweiß</small></div><b>${Math.round(i.k)} kcal</b><button data-edit="${n}" aria-label="Menge bearbeiten"><svg viewBox="0 0 24 24"><path d="m15.2 3.8 5 5L9 20H4v-5z" fill="#ffc83d"/><path d="m15.2 3.8 1.6-1.6a1.5 1.5 0 0 1 2.1 0l2.9 2.9a1.5 1.5 0 0 1 0 2.1l-1.6 1.6z" fill="#ff7aa8"/><path d="M4 15v5h5z" fill="#f2d3a8"/><path d="M4 18.2V20h1.8z" fill="#3a3f4a"/></svg></button><button data-del="${n}" aria-label="Entfernen">✕</button></li>`).join(''):'<li class="empty" style="background:none;border:0;padding:0">Noch nichts eingetragen.</li>';
   };
+  let editI=-1;
+  const editCalc=()=>{const it=(load()[today()]||[])[editI];if(!it)return;const f=(Number($('editG').value)||0)/it.g;$('editR').textContent=`= ${Math.round(it.k*f)} kcal · ${r1(it.p*f)} g Eiweiß`};
+  $('editG').addEventListener('input',editCalc);
+  $('editX').addEventListener('click',()=>{$('edit').hidden=true});
+  $('edit').addEventListener('click',e=>{if(e.target.id==='edit')$('edit').hidden=true});
+  $('editF').addEventListener('submit',e=>{
+    e.preventDefault();const g=Number($('editG').value)||0;if(g<=0)return;
+    const l=load(),d=today(),it=(l[d]||[])[editI];if(!it)return;
+    const f=g/it.g;['k','p','c','f'].forEach(k=>it[k]*=f);it.g=g;
+    save(l);$('edit').hidden=true;render();
+  });
   $('log').addEventListener('click',e=>{
+    const ed=e.target.closest('[data-edit]');
+    if(ed){editI=+ed.dataset.edit;const it=(load()[today()]||[])[editI];if(!it)return;$('editN').textContent=it.n;$('editG').value=it.g;editCalc();$('edit').hidden=false;$('editG').focus();$('editG').select();return}
     const b=e.target.closest('[data-del]');if(!b)return;
     const l=load(),d=today();(l[d]=l[d]||[]).splice(+b.dataset.del,1);save(l);render();
   });
