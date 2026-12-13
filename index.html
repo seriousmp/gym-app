@@ -3,23 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f1d3a">
+<meta name="theme-color" content="#262624">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Gym App</title>
-<meta name="claude:search" content="Eine schlichte Sport- und Gym-App fürs Handy mit Startbildschirm. Beim Start erscheint kurz eine Begrüßung je nach Tageszeit, danach fragt das Home-Menü „Was willst du tun?“ mit Buttons zum Kalorien- und Trainings-Tracken. Im Kalorien-Bereich gibt es Karten für Lebensmittel eintragen, Rezepte speichern und Kalorienverbrauch berechnen. Unten eine Navigationsleiste mit Symbolen für Home, Kalorien-Tracker, Trainingsplan und Einstellungen; das Zahnrad öffnet ein kleines Menü zum Umschalten zwischen dunklem und hellem Modus. Dunkles Navyblau oder Weiß und Grau, ähnlich einer Fitness-Tracker-App.">
+<meta name="claude:search" content="Eine schlichte Sport- und Gym-App fürs Handy mit Startbildschirm. Beim Start erscheint kurz eine Begrüßung je nach Tageszeit, danach fragt das Home-Menü „Was willst du tun?“ mit Buttons zum Kalorien- und Trainings-Tracken. Im Kalorien-Bereich gibt es Karten für Lebensmittel eintragen, Rezepte speichern und Kalorienverbrauch berechnen. Unten eine Navigationsleiste mit Symbolen für Home, Kalorien-Tracker, Trainingsplan und Einstellungen; das Zahnrad öffnet ein kleines Menü zum Umschalten zwischen dunklem und hellem Modus. Ruhiger, warmer Look mit Serifen-Überschriften, warmem Dunkelgrau oder Cremeweiß und Terrakotta-Akzent, ähnlich einer Fitness-Tracker-App.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Gym App">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0f1d3a;--bar:#0a1530;--ink:#f3f5fa;--mute:#8e9ab8;--line:#1f2f55;--acc:#6ea8ff;--c1:#1a2c55;--c2:#142347;--cb:rgba(255,255,255,.07);--sh:rgba(0,0,0,.6);--icb:rgba(110,168,255,.14);--glow:rgba(110,168,255,.13);--pop:#16264a}
-:root.light{color-scheme:light;--bg:#f2f3f5;--bar:#ffffff;--ink:#16181d;--mute:#7a7f8a;--line:#e1e3e8;--acc:#3d434f;--c1:#ffffff;--c2:#fafafb;--cb:#e4e6ea;--sh:rgba(20,24,32,.12);--icb:#eceef1;--glow:rgba(0,0,0,0);--pop:#ffffff}
+:root{color-scheme:dark;--bg:#262624;--bar:#1f1e1d;--ink:#faf9f5;--mute:#a6a39a;--line:#3d3d3a;--acc:#d97757;--clay:#c96442;--c1:#30302e;--c2:#30302e;--cb:#3d3d3a;--sh:rgba(0,0,0,.35);--tile:#3a3a37;--glow:transparent;--pop:#30302e}
+:root.light{color-scheme:light;--bg:#faf9f5;--bar:#f5f4ee;--ink:#141413;--mute:#73726c;--line:#e8e6dc;--acc:#c96442;--clay:#c96442;--c1:#ffffff;--c2:#ffffff;--cb:#e8e6dc;--sh:rgba(20,20,19,.08);--tile:#f0eee6;--glow:transparent;--pop:#ffffff}
+h1,h2,h3,.ser{font-family:"Source Serif 4",Georgia,serif;font-weight:500!important;letter-spacing:-.01em}
 body{transition:background .3s,color .3s}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>try{if(localStorage.getItem('mode')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
@@ -35,18 +36,18 @@ main{position:fixed;inset:0;bottom:calc(72px + env(safe-area-inset-bottom));padd
 .q{font-size:clamp(28px,7.5vw,40px);font-weight:700;line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
 .q+.acts{margin-top:32px}
 .acts{display:grid;gap:14px;width:min(360px,86vw);margin:0 auto}
-.act{display:flex;align-items:center;gap:16px;padding:16px 18px;min-height:84px;border-radius:20px;border:1px solid var(--cb);background:linear-gradient(180deg,var(--c1),var(--c2));box-shadow:0 10px 30px -12px var(--sh);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:transform .15s,background .2s}
+.act{display:flex;align-items:center;gap:16px;padding:16px 18px;min-height:84px;border-radius:14px;border:1px solid var(--cb);background:var(--c1);box-shadow:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:transform .15s,background .2s}
 .act:active{transform:scale(.98)}
 .act:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.ic{flex:none;width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--k,var(--acc)) 18%,transparent);display:grid;place-items:center;color:var(--k,var(--acc))}
+.ic{flex:none;width:46px;height:46px;border-radius:10px;background:var(--tile);display:grid;place-items:center;color:var(--k,var(--acc))}
 .ic svg{width:30px;height:30px}
 .tx{flex:1;display:grid;gap:2px}
-.tx b{font-size:18px;font-weight:700}
+.tx b{font-size:17px;font-weight:600}
 .tx small{font-size:14px;color:var(--mute)}
 .ar{flex:none;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-main::before{content:"";position:absolute;left:50%;top:38%;width:520px;height:520px;transform:translate(-50%,-50%);background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none}
+main::before{display:none;content:"";position:absolute;left:50%;top:38%;width:520px;height:520px;transform:translate(-50%,-50%);background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none}
 .page{position:relative}
-.back{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:12px;display:flex;align-items:center;gap:2px;height:44px;padding:0 14px 0 6px;border:0;border-radius:12px;background:none;color:var(--acc);font:500 16px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
+.back{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:12px;display:flex;align-items:center;gap:2px;height:44px;padding:0 14px 0 6px;border:0;border-radius:12px;background:none;color:var(--acc);font:500 16px Inter,system-ui,sans-serif;cursor:pointer}
 .back svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .back:focus-visible{outline:2px solid var(--acc)}
 #splash{position:fixed;inset:0;z-index:10;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .5s ease}
@@ -56,24 +57,58 @@ main::before{content:"";position:absolute;left:50%;top:38%;width:520px;height:52
 main{overflow-y:auto}
 .st{font-size:30px;font-weight:700;margin:0 0 14px}
 .st2{font-size:20px;font-weight:700;margin:28px 0 10px}
-.sum{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:8px}
-.sum div{background:linear-gradient(180deg,var(--c1),var(--c2));border:1px solid var(--cb);border-radius:16px;padding:12px 10px}
-.sum b{display:block;font-size:20px;line-height:1.1}
-.sum span{font-size:12.5px;color:var(--mute)}
-.sum div:first-child b{color:#ff6b3d;font-size:24px}
+.dash{background:var(--c1);border:1px solid var(--cb);border-radius:16px;padding:18px 16px 16px;box-shadow:none}
+.top3{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center}
+.top3 b{display:block;font-family:"Source Serif 4",Georgia,serif;font-weight:500;font-size:24px;font-variant-numeric:tabular-nums}
+.top3 span{font-size:13px;color:var(--mute)}
+.ring{position:relative;width:150px;height:150px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.ring .bg{stroke:var(--line)}
+.ring .fg{transition:stroke-dashoffset .6s ease}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring div b{font-family:"Source Serif 4",Georgia,serif;font-weight:500;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.ring div span{font-size:13px;color:var(--mute);margin-top:4px}
+.macs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.macs .l{font-size:14px;font-weight:600}
+.bar{height:7px;border-radius:9px;background:var(--line);margin:6px 0 5px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;transition:width .6s ease}
+.macs small{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.cog{position:absolute;top:12px;right:-8px;width:44px;height:44px;border:0;border-radius:12px;background:none;cursor:pointer;display:grid;place-items:center}
+.cog svg{width:26px;height:26px}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:grid;align-items:end;justify-items:center}
+.sheet[hidden]{display:none}
+.sheetin{width:min(520px,100%);background:var(--bg);border-radius:20px 20px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;box-shadow:0 -10px 40px -10px var(--sh);animation:up .3s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheetin h3{font-size:24px;margin:0}
+.sheetin>p{color:var(--mute);margin:4px 0 18px;font-size:15px}
+.fld{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.kin{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.kin input,.mrow input{height:52px;border-radius:14px;border:1px solid var(--line);background:var(--c2);color:var(--ink);font:600 20px Inter,system-ui,sans-serif;padding:0 14px;width:100%}
+.mrow{display:grid;grid-template-columns:14px 1fr 84px 22px 64px;align-items:center;gap:10px;margin-bottom:10px}
+.mrow input{height:46px;font-size:17px;text-align:center;padding:0 6px}
+.dot{width:12px;height:12px;border-radius:50%}
+.mrow small{color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.gsum{font-size:14px;margin:4px 0 16px;color:var(--mute)}
+.gsum.bad{color:#ff5a5f}
+.sbtns{display:flex;gap:10px}
+.sbtns button{flex:1;height:54px;border-radius:16px;border:0;font:700 17px Inter,system-ui,sans-serif;cursor:pointer}
+.save{background:var(--clay);color:#fff}
+.save:disabled{opacity:.45}
+.cancel{background:var(--c1);color:var(--ink);border:1px solid var(--cb)!important}
 .scanbox{margin-top:18px}
-.scanbtn{width:100%;height:60px;border:0;border-radius:18px;background:#34c759;color:#fff;font:700 18px "Hanken Grotesk",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.scanbtn{width:100%;height:60px;border:0;border-radius:12px;background:var(--clay);color:#fff;font:700 18px Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
 .scanbtn svg{width:26px;height:26px}
 .scanbtn:active{transform:scale(.98)}
 .cam{position:relative;margin-top:12px;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/3}
 .cam video{width:100%;height:100%;object-fit:cover;display:block}
-.frame{position:absolute;inset:28% 12%;border:3px solid #34c759;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.frame{position:absolute;inset:28% 12%;border:3px solid #d97757;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer}
 .manual{display:flex;gap:8px;margin-top:12px}
-.manual input{flex:1;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--c2);color:var(--ink);font:16px "Hanken Grotesk",system-ui,sans-serif;padding:0 14px}
-.manual button,.add{height:48px;padding:0 18px;border:0;border-radius:14px;background:var(--c1);border:1px solid var(--cb);color:var(--ink);font:600 16px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
+.manual input{flex:1;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--c2);color:var(--ink);font:16px Inter,system-ui,sans-serif;padding:0 14px}
+.manual button,.add{height:48px;padding:0 18px;border:0;border-radius:14px;background:var(--c1);border:1px solid var(--cb);color:var(--ink);font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
 .msg{min-height:1.5em;margin:8px 2px 0;color:var(--mute);font-size:14px}
-.prod{margin-top:6px;background:linear-gradient(180deg,var(--c1),var(--c2));border:1px solid var(--cb);border-radius:20px;padding:16px;box-shadow:0 10px 30px -12px var(--sh)}
+.prod{margin-top:6px;background:var(--c1);border:1px solid var(--cb);border-radius:20px;padding:16px;box-shadow:none}
 .ph2{display:flex;gap:12px;align-items:center}
 .ph2 img{width:56px;height:56px;object-fit:contain;border-radius:10px;background:#fff;flex:none}
 .ph2 b{font-size:18px;display:block;line-height:1.2}
@@ -82,8 +117,8 @@ main{overflow-y:auto}
 .nut span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
 .nut .h{color:var(--mute);font-size:13px}
 .amt{display:flex;gap:8px;align-items:center}
-.amt input{width:96px;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Hanken Grotesk",system-ui,sans-serif;padding:0 12px}
-.amt .add{flex:1;background:#34c759;color:#fff;border:0}
+.amt input{width:96px;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,system-ui,sans-serif;padding:0 12px}
+.amt .add{flex:1;background:var(--clay);color:#fff;border:0}
 .log{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .log li{display:flex;align-items:center;gap:10px;background:var(--c2);border:1px solid var(--cb);border-radius:14px;padding:10px 6px 10px 14px}
 .log li div{flex:1}
@@ -112,8 +147,9 @@ main{overflow-y:auto}
     </div>
   </section>
   <section class="page top" id="p-kcal-eintragen"><button class="back" data-go="kcal" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Kcal</button>
+    <button class="cog" id="goalBtn" aria-label="Ziele bearbeiten"><svg viewBox="0 0 24 24"><path fill="#8b7cf6" fill-rule="evenodd" d="M10.3 1.8h3.4l.5 2.6a8 8 0 0 1 2 .8l2.2-1.5 2.4 2.4-1.5 2.2a8 8 0 0 1 .8 2l2.6.5v3.4l-2.6.5a8 8 0 0 1-.8 2l1.5 2.2-2.4 2.4-2.2-1.5a8 8 0 0 1-2 .8l-.5 2.6h-3.4l-.5-2.6a8 8 0 0 1-2-.8l-2.2 1.5-2.4-2.4 1.5-2.2a8 8 0 0 1-.8-2l-2.6-.5v-3.4l2.6-.5a8 8 0 0 1 .8-2L3.2 6.1l2.4-2.4 2.2 1.5a8 8 0 0 1 2-.8zM12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z"/><circle cx="12" cy="12" r="2.2" fill="#d9d2ff"/></svg></button>
     <h2 class="st">Heute</h2>
-    <div class="sum" id="sum"></div>
+    <div class="dash" id="dash"></div>
     <div class="scanbox">
       <button class="scanbtn" id="scanBtn"><svg viewBox="0 0 24 24"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M7 8v8M10 8v8M12.5 8v8M15 8v8M17 8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Barcode scannen</button>
       <div class="cam" id="cam" hidden><video id="vid" playsinline muted></video><div class="frame"></div><button class="x" id="camX" aria-label="Scanner schließen">✕</button></div>
@@ -138,6 +174,16 @@ main{overflow-y:auto}
   <section class="page" id="p-training-plaene"><button class="back" data-go="training" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Training</button><h2 class="ph">Trainingspläne bearbeiten</h2><p>Kommt bald.</p></section>
   <section class="page" id="p-training-fortschritt"><button class="back" data-go="training" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Training</button><h2 class="ph">Durchschnitt und Fortschritte</h2><p>Kommt bald.</p></section>
 </main>
+<div class="sheet" id="sheet" hidden><form class="sheetin" id="goalForm">
+  <h3 id="sheetT">Dein Tagesziel</h3>
+  <p id="sheetP">Leg einmal fest, wie viel du am Tag essen willst. Ändern kannst du das später über das Zahnrad oben rechts.</p>
+  <label class="fld" for="gK">Kalorien pro Tag</label>
+  <div class="kin"><input id="gK" type="number" inputmode="numeric" min="800" max="8000" required><span>kcal</span></div>
+  <span class="fld">Aufteilung der Makros</span>
+  <div class="mrow"><span class="dot" style="background:#ffb020"></span><span>Kohlenhydrate</span><input id="gc" type="number" inputmode="numeric" min="0" max="100" aria-label="Kohlenhydrate in Prozent"><span>%</span><small id="gcg"></small></div><div class="mrow"><span class="dot" style="background:#ff5a5f"></span><span>Eiweiß</span><input id="gp" type="number" inputmode="numeric" min="0" max="100" aria-label="Eiweiß in Prozent"><span>%</span><small id="gpg"></small></div><div class="mrow"><span class="dot" style="background:#4f8cff"></span><span>Fett</span><input id="gf" type="number" inputmode="numeric" min="0" max="100" aria-label="Fett in Prozent"><span>%</span><small id="gfg"></small></div>
+  <p class="gsum" id="gSum"></p>
+  <div class="sbtns"><button type="button" class="cancel" id="gCancel">Abbrechen</button><button class="save" id="gSave">Speichern</button></div>
+</form></div>
 
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--bar);border-top:1px solid var(--line);padding:0 12px env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -159,7 +205,7 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border
 #pop.open{opacity:1;transform:none;pointer-events:auto}
 #pop p{margin:4px 8px 8px;font-size:13px;color:var(--mute)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border-radius:12px;padding:4px}
-.seg button{height:44px;border:0;border-radius:9px;background:none;color:var(--mute);font:500 15px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
+.seg button{height:44px;border:0;border-radius:9px;background:none;color:var(--mute);font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
 .seg button.on{background:var(--c1);color:var(--ink);box-shadow:0 2px 8px -2px var(--sh)}
 .seg button:focus-visible{outline:2px solid var(--acc)}
 </style>
@@ -191,7 +237,7 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border
   const meta=document.querySelector('meta[name=theme-color]');
   const mode=m=>{
     root.classList.toggle('light',m==='light');
-    meta.content=m==='light'?'#f2f3f5':'#0f1d3a';
+    meta.content=m==='light'?'#faf9f5':'#262624';
     document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
     try{localStorage.setItem('mode',m)}catch(e){}
   };
@@ -220,11 +266,48 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border
   const r1=n=>(Math.round(n*10)/10).toLocaleString('de-DE');
   const msg=t=>{$('msg').textContent=t||''};
 
+  const getGoal=()=>{try{return JSON.parse(localStorage.getItem('goal')||'null')}catch(e){return null}};
+  const sheet=$('sheet');
+  const calcSheet=()=>{
+    const k=Number($('gK').value)||0,v={c:Number($('gc').value)||0,p:Number($('gp').value)||0,f:Number($('gf').value)||0};
+    $('gcg').textContent=Math.round(k*v.c/100/4)+' g';$('gpg').textContent=Math.round(k*v.p/100/4)+' g';$('gfg').textContent=Math.round(k*v.f/100/9)+' g';
+    const sum=v.c+v.p+v.f,ok=sum===100&&k>=800;
+    $('gSum').textContent=sum===100?'Zusammen 100 % ✓':`Zusammen ${sum} %, muss genau 100 % ergeben`;
+    $('gSum').classList.toggle('bad',sum!==100);$('gSave').disabled=!ok;
+  };
+  const openSheet=()=>{
+    const g=getGoal()||{kcal:2500,c:50,p:25,f:25};
+    $('gK').value=g.kcal;$('gc').value=g.c;$('gp').value=g.p;$('gf').value=g.f;
+    const first=!getGoal();
+    $('sheetT').textContent=first?'Dein Tagesziel':'Ziele bearbeiten';
+    $('sheetP').hidden=!first;$('gCancel').hidden=first;
+    calcSheet();sheet.hidden=false;
+  };
+  ['gK','gc','gp','gf'].forEach(i=>$(i).addEventListener('input',calcSheet));
+  $('goalForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const g={kcal:Math.round(Number($('gK').value)),c:Number($('gc').value),p:Number($('gp').value),f:Number($('gf').value)};
+    try{localStorage.setItem('goal',JSON.stringify(g))}catch(e){}
+    sheet.hidden=true;render();
+  });
+  $('gCancel').addEventListener('click',()=>{sheet.hidden=true});
+  $('goalBtn').addEventListener('click',openSheet);
+  const checkGoal=()=>{if(location.hash==='#kcal-eintragen'&&!getGoal())openSheet()};
+  addEventListener('hashchange',()=>{if(location.hash==='#kcal-eintragen')render();checkGoal()});
+
   const render=()=>{
     const items=load()[today()]||[];
     const t=items.reduce((a,i)=>({k:a.k+i.k,p:a.p+i.p,c:a.c+i.c,f:a.f+i.f}),{k:0,p:0,c:0,f:0});
-    $('sum').innerHTML=[[Math.round(t.k),'kcal'],[Math.round(t.p)+' g','Eiweiß'],[Math.round(t.c)+' g','Kohlenhydr.'],[Math.round(t.f)+' g','Fett']]
-      .map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+    const g=getGoal();
+    if(g){
+      const goalG={c:g.kcal*g.c/100/4,p:g.kcal*g.p/100/4,f:g.kcal*g.f/100/9};
+      const left=Math.round(g.kcal-t.k),pct=Math.min(t.k/g.kcal,1),C=2*Math.PI*52,over=left<0;
+      $('dash').innerHTML=`<div class="top3"><div><b>${Math.round(t.k)}</b><span>Gegessen</span></div>
+        <div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" stroke="${over?'#e5484d':'#c96442'}" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg>
+        <div><b>${Math.abs(left)}</b><span>${over?'kcal zu viel':'kcal übrig'}</span></div></div>
+        <div><b>${g.kcal}</b><span>Ziel</span></div></div>
+        <div class="macs">${[['c','Kohlenhydrate','#ffb020'],['p','Eiweiß','#ff5a5f'],['f','Fett','#4f8cff']].map(([k,n,col])=>`<div><div class="l">${n}</div><div class="bar"><i style="width:${Math.min(t[k]/goalG[k]*100,100)}%;background:${col}"></i></div><small>${Math.round(t[k])} / ${Math.round(goalG[k])} g</small></div>`).join('')}</div>`;
+    }
     $('log').innerHTML=items.length?items.map((i,n)=>`<li><div>${esc(i.n)}<small>${i.g} g · ${r1(i.p)} g Eiweiß</small></div><b>${Math.round(i.k)} kcal</b><button data-del="${n}" aria-label="Entfernen">✕</button></li>`).join(''):'<li class="empty" style="background:none;border:0;padding:0">Noch nichts eingetragen.</li>';
   };
   $('log').addEventListener('click',e=>{
@@ -304,7 +387,7 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border
   });
   $('camX').addEventListener('click',stopCam);
   addEventListener('hashchange',()=>{if(location.hash!=='#kcal-eintragen')stopCam()});
-  render();
+  render();checkGoal();
 }
 </script>
 </body>
