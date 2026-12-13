@@ -201,15 +201,17 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border
   <button style="--k:#a78bfa" id="gear" aria-label="Einstellungen" aria-expanded="false" aria-controls="pop"><svg viewBox="0 0 24 24"><path fill="#8b7cf6" fill-rule="evenodd" d="M10.3 1.8h3.4l.5 2.6a8 8 0 0 1 2 .8l2.2-1.5 2.4 2.4-1.5 2.2a8 8 0 0 1 .8 2l2.6.5v3.4l-2.6.5a8 8 0 0 1-.8 2l1.5 2.2-2.4 2.4-2.2-1.5a8 8 0 0 1-2 .8l-.5 2.6h-3.4l-.5-2.6a8 8 0 0 1-2-.8l-2.2 1.5-2.4-2.4 1.5-2.2a8 8 0 0 1-.8-2l-2.6-.5v-3.4l2.6-.5a8 8 0 0 1 .8-2L3.2 6.1l2.4-2.4 2.2 1.5a8 8 0 0 1 2-.8zM12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z"/><circle cx="12" cy="12" r="2.2" fill="#d9d2ff"/></svg></button>
 </nav>
 <style>
-#pop{position:fixed;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));width:220px;background:var(--pop);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px -12px var(--sh);padding:8px;opacity:0;transform:translateY(8px) scale(.97);transform-origin:bottom right;pointer-events:none;transition:opacity .18s,transform .18s;z-index:5}
-#pop.open{opacity:1;transform:none;pointer-events:auto}
-#pop p{margin:4px 8px 8px;font-size:13px;color:var(--mute)}
+#pop{position:fixed;left:50%;top:50%;width:min(300px,calc(100% - 32px));background:var(--pop);border:1px solid var(--line);border-radius:20px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45);padding:18px 16px 16px;opacity:0;transform:translate(-50%,-50%) scale(.96);pointer-events:none;transition:opacity .18s,transform .18s;z-index:30}
+#pop.open{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+#pop h3{font-size:22px;margin:0 0 4px 4px}
+#pop p{margin:0 4px 12px;font-size:14px;color:var(--mute)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border-radius:12px;padding:4px}
-.seg button{height:44px;border:0;border-radius:9px;background:none;color:var(--mute);font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
+.seg button{height:48px;border:0;border-radius:9px;background:none;color:var(--mute);font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
 .seg button.on{background:var(--c1);color:var(--ink);box-shadow:0 2px 8px -2px var(--sh)}
 .seg button:focus-visible{outline:2px solid var(--acc)}
 </style>
 <div id="pop" role="dialog" aria-label="Einstellungen">
+  <h3>Einstellungen</h3>
   <p>Darstellung</p>
   <div class="seg"><button data-m="dark">Dunkel</button><button data-m="light">Hell</button></div>
 </div>
