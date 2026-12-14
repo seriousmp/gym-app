@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="20261214150751">
+<meta name="app-version" content="20261214150832">
 <meta name="theme-color" content="#262624">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Gym App</title>
@@ -264,6 +264,13 @@ main{overflow-y:auto}
 .sumg div{background:var(--c2);border:1px solid var(--cb);border-radius:12px;padding:12px 8px;text-align:center}
 .sumg b{display:block;font:500 22px "Source Serif 4",Georgia,serif}
 .sumg span{font-size:12px;color:var(--mute)}
+textarea.note{display:block;width:100%;resize:none;overflow:hidden;margin-top:6px;border:0;border-radius:8px;background:var(--tile);color:var(--ink);font:14px/1.4 Inter,system-ui,sans-serif;padding:7px 10px;min-height:34px}
+textarea.note::placeholder{color:var(--mute)}
+textarea.note:placeholder-shown{background:none;padding-left:0;color:var(--acc)}
+textarea.note:focus{outline:1px solid var(--acc);background:var(--tile);padding-left:10px}
+textarea.wnote{margin:0 0 10px}
+.exlist li{align-items:flex-start}
+.exlist .sr,.exlist button.x2{margin-top:2px}
 .search{position:relative;display:flex;align-items:center;margin-top:12px;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--c1)}
 .search:focus-within{border-color:var(--acc)}
 .search>svg{width:20px;height:20px;margin:0 4px 0 14px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;flex:none}
@@ -948,8 +955,12 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border
     if(document.activeElement!==$('planName'))$('planName').value=p.name;
     const sets=p.ex.reduce((a,e)=>a+e.s,0);
     $('planSub').textContent=p.ex.length?`${p.ex.length} ${p.ex.length===1?'Übung':'Übungen'} · ${sets} Sätze`:'Füge deine erste Übung hinzu.';
-    $('exList').innerHTML=p.ex.map((e,i)=>`<li>${musTile(e.m)}<div class="t"><b>${esc(e.n)}</b><small>${esc(e.m)}</small></div><button class="sr" data-set="${i}" aria-label="Sätze und Wiederholungen ändern">${e.s} × ${e.r1===e.r2?e.r1:e.r1+'–'+e.r2}</button><button class="x2" data-rm="${i}" aria-label="Übung entfernen">✕</button></li>`).join('');
+    requestAnimationFrame(()=>growAll($('exList')));
+    $('exList').innerHTML=p.ex.map((e,i)=>`<li>${musTile(e.m)}<div class="t"><b>${esc(e.n)}</b><small>${esc(e.m)}</small><textarea class="note" data-pnote="${i}" rows="1" placeholder="Notiz hinzufügen" aria-label="Notiz zu ${esc(e.n)}">${esc(e.note||'')}</textarea></div><button class="sr" data-set="${i}" aria-label="Sätze und Wiederholungen ändern">${e.s} × ${e.r1===e.r2?e.r1:e.r1+'–'+e.r2}</button><button class="x2" data-rm="${i}" aria-label="Übung entfernen">✕</button></li>`).join('');
   };
+  const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+  const growAll=root=>root.querySelectorAll('textarea.note').forEach(grow);
+  $('exList').addEventListener('input',e=>{const t=e.target.closest('[data-pnote]');if(!t)return;grow(t);const ps=plans(),p=ps.find(x=>x.id===curPlan);if(p){p.ex[+t.dataset.pnote].note=t.value;savePlans(ps)}});
   $('planName').addEventListener('input',()=>{const v=$('planName').value.trim();if(v)updPlan(p=>p.name=v)});
   $('planName').addEventListener('keydown',e=>{if(e.key==='Enter')$('planName').blur()});
   $('planDel').addEventListener('click',()=>{
@@ -1016,9 +1027,9 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border
   const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
   const fmtKg=n=>n==null?'':(Math.round(n*100)/100).toLocaleString('de-DE');
   const prevOf=n=>{const h=hist();for(let i=h.length-1;i>=0;i--){const e=h[i].ex.find(x=>x.n===n);if(e){const d=e.sets.filter(x=>x.done);if(d.length)return d}}return null};
-  const mkEx=(n,m,cnt,r1,r2)=>{const pv=prevOf(n);return{n,m,r1,r2,sets:Array.from({length:Math.max(cnt,pv?pv.length:0)||3},(_,i)=>({kg:null,r:null,done:false}))}};
+  const mkEx=(n,m,cnt,r1,r2,note)=>{const pv=prevOf(n);return{n,m,r1,r2,note:note||'',sets:Array.from({length:Math.max(cnt,pv?pv.length:0)||3},(_,i)=>({kg:null,r:null,done:false}))}};
   const startWk=plan=>{
-    setAct({id:'w'+Date.now(),start:Date.now(),name:plan?plan.name:'Training',plan:plan?plan.id:null,ex:plan?plan.ex.map(e=>mkEx(e.n,e.m,e.s,e.r1,e.r2)):[]});
+    setAct({id:'w'+Date.now(),start:Date.now(),name:plan?plan.name:'Training',plan:plan?plan.id:null,ex:plan?plan.ex.map(e=>mkEx(e.n,e.m,e.s,e.r1,e.r2,e.note)):[]});
     renderWk();document.querySelector('main').scrollTop=0;
   };
   const hdr=['Satz','Vorher','kg','Wdh.',''].map(x=>`<span>${x}</span>`).join('');
@@ -1035,15 +1046,18 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border
     $('wkEx').innerHTML=a.ex.map((e,i)=>{
       const pv=prevOf(e.n);
       return `<div class="wx" data-ei="${i}"><div class="wxh"><div><b>${esc(e.n)}</b><small>${esc(e.m)}${e.r1?` · Ziel ${e.r1===e.r2?e.r1:e.r1+'–'+e.r2} Wdh.`:''}</small></div><button data-rmex="${i}" aria-label="Übung entfernen">✕</button></div>
+        <textarea class="note wnote" data-wnote rows="1" placeholder="Notiz hinzufügen" aria-label="Notiz zu ${esc(e.n)}">${esc(e.note||'')}</textarea>
         <div class="sg hd">${hdr}</div>
         ${e.sets.map((x,j)=>{const p=pv&&pv[j];return `<div class="sg r${x.done?' done':''}" data-si="${j}"><span class="n">${j+1}</span><span class="pv">${p?fmtKg(p.kg)+' × '+p.r:'–'}</span><input inputmode="decimal" data-f="kg" value="${fmtKg(x.kg)}" placeholder="${p?fmtKg(p.kg):'kg'}" aria-label="Gewicht Satz ${j+1}"><input inputmode="numeric" data-f="r" value="${x.r??''}" placeholder="${p?p.r:(e.r2||'Wdh')}" aria-label="Wiederholungen Satz ${j+1}"><button class="ok" data-ok aria-label="Satz erledigt">✓</button></div>`}).join('')}
         <button class="addset" data-addset="${i}">+ Satz</button></div>`}).join('')||'<p class="psub">Noch keine Übung. Füg unten eine hinzu.</p>';
+    requestAnimationFrame(()=>growAll($('wkEx')));
   };
   let tkT=0;const tick=()=>{clearTimeout(tkT);const a=getAct();if(!a)return;const s=Math.floor((Date.now()-a.start)/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);$('wkTime').textContent=(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0');tkT=setTimeout(tick,1000)};
   const updAct=fn=>{const a=getAct();if(!a)return;fn(a);setAct(a)};
   $('wkPlans').addEventListener('click',e=>{const li=e.target.closest('[data-start]');if(li){const p=plans().find(x=>x.id===li.dataset.start);if(p)startWk(p)}});
   $('wkEmpty').addEventListener('click',()=>startWk(null));
   $('wkEx').addEventListener('input',e=>{
+    const tn=e.target.closest('[data-wnote]');if(tn){grow(tn);const ei=+tn.closest('[data-ei]').dataset.ei;updAct(a=>{a.ex[ei].note=tn.value});return}
     const inp=e.target.closest('input[data-f]');if(!inp)return;const ei=+inp.closest('[data-ei]').dataset.ei,si=+inp.closest('[data-si]').dataset.si;
     updAct(a=>{a.ex[ei].sets[si][inp.dataset.f]=inp.dataset.f==='kg'?num(inp.value):(parseInt(inp.value)||null)});
   });
