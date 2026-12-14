@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="app-version" content="20261214113609">
 <meta name="theme-color" content="#262624">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Gym App</title>
@@ -746,6 +747,21 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border
   $('pName').addEventListener('submit',e=>{e.preventDefault();setName($('pNameI').value);$('pNameI').blur()});
   showName();
   if(!getName())setTimeout(()=>{$('nameD').hidden=false;$('nameI').focus()},document.getElementById('splash')?2300:0);
+
+  /* ---------- Automatisch aktualisieren ---------- */
+  const myVer=document.querySelector('meta[name=app-version]')?.content||'';
+  let checking=false;
+  const checkUpdate=async()=>{
+    if(checking||!myVer||location.protocol!=='https:')return;checking=true;
+    try{
+      const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();
+      const m=t.match(/name="app-version" content="([^"]+)"/);
+      if(m&&m[1]!==myVer&&!document.querySelector('.sheet:not([hidden]),#edit:not([hidden]),#smenu:not([hidden])'))location.reload();
+    }catch(e){}
+    checking=false;
+  };
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
+  setTimeout(checkUpdate,3000);
   render();checkGoal();
 }
 </script>
