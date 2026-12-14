@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="20261214115253">
+<meta name="app-version" content="20261214150101">
 <meta name="theme-color" content="#262624">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Gym App</title>
-<meta name="claude:search" content="Eine schlichte Sport- und Gym-App fürs Handy mit Startbildschirm. Beim Start erscheint kurz eine Begrüßung je nach Tageszeit, danach begrüßt das Home-Menü mit dem eigenen Namen und fragt „Was willst du tun?“ mit Buttons zum Kalorien- und Trainings-Tracken. Im Kalorien-Bereich gibt es Karten für Lebensmittel eintragen und Rezepte speichern. Unten eine Navigationsleiste mit Symbolen für Home, Kalorien-Tracker, Trainingsplan und Einstellungen; das Zahnrad öffnet ein kleines Menü zum Umschalten zwischen dunklem und hellem Modus. Ruhiger, warmer Look mit Serifen-Überschriften, warmem Dunkelgrau oder Cremeweiß und Terrakotta-Akzent, ähnlich einer Fitness-Tracker-App.">
+<meta name="claude:search" content="Eine schlichte Gym- und Fitness-App fürs Handy mit Begrüßung per Name und Leiste unten für Home, Kalorien, Training, Gewicht und Einstellungen. Man trackt Kalorien und Makros per Barcode-Scan oder Produktsuche mit Tagesziel-Ring, erfasst Körpergewicht mit Verlaufsdiagramm und stellt Trainingspläne aus einer durchsuchbaren Übungsliste mit Muskelgruppen-Filtern zusammen, ähnlich Yazio und RepCount. Ruhiger, warmer Look mit Serifen-Überschriften, warmem Dunkelgrau oder Cremeweiß und Terrakotta-Akzent.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Gym App">
@@ -166,6 +166,66 @@ main{overflow-y:auto}
 .pname{display:flex;gap:6px}
 .pname input{flex:1;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,system-ui,sans-serif;padding:0 10px}
 .pname button{height:44px;padding:0 14px;border:0;border-radius:10px;background:var(--clay);color:#fff;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.plist,.exlist{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.plist li{display:flex;align-items:center;gap:14px;background:var(--c1);border:1px solid var(--cb);border-radius:14px;padding:16px;cursor:pointer}
+.plist li div{flex:1}
+.plist b{display:block;font-size:17px;font-weight:600}
+.plist small{color:var(--mute);font-size:13.5px}
+.plist .ar{flex:none}
+.addbtn{width:100%;height:52px;border:1.5px dashed var(--line);border-radius:14px;background:none;color:var(--acc);font:600 16px Inter,system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.addbtn span{font-size:22px;line-height:1}
+.ptitle{display:flex;align-items:center;gap:6px}
+.ptitle input{flex:1;font:500 30px "Source Serif 4",Georgia,serif;color:var(--ink);background:none;border:0;border-bottom:1.5px solid transparent;padding:0 0 2px;outline:0}
+.ptitle input:focus{border-color:var(--acc)}
+.icb{width:44px;height:44px;border:0;background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center;flex:none}
+.icb svg{width:21px;height:21px}
+.psub{color:var(--mute);font-size:14px;margin:2px 0 16px}
+.exlist li{display:flex;align-items:center;gap:12px;background:var(--c1);border:1px solid var(--cb);border-radius:14px;padding:12px 4px 12px 12px}
+.mus{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font:700 13px Inter,system-ui,sans-serif;color:#fff;flex:none}
+.exlist .t{flex:1}
+.exlist .t b{display:block;font-weight:600;font-size:16px;line-height:1.25}
+.exlist .t small{color:var(--mute);font-size:13.5px}
+.exlist .sr{font-variant-numeric:tabular-nums;font-size:14px;color:var(--ink);background:var(--tile);border:0;border-radius:8px;padding:6px 9px;cursor:pointer;white-space:nowrap;font-family:inherit}
+.exlist button.x2{width:38px;height:44px;border:0;background:none;color:var(--mute);font-size:17px;cursor:pointer;flex:none}
+.exlist .emp,.plist .emp{background:none;border:0;padding:4px 0;color:var(--mute);cursor:default;display:block}
+.lib{position:fixed;inset:0;z-index:25;background:var(--bg);display:flex;flex-direction:column;animation:in .2s ease}
+.lib[hidden]{display:none}
+.libhead{padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;border-bottom:1px solid var(--line)}
+.libtop{display:flex;align-items:center;gap:4px;margin:0 0 8px -10px}
+.libtop h3{font-size:24px;margin:0}
+.libhead .search{margin:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:500 14px Inter,system-ui,sans-serif;cursor:pointer}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.libbody{flex:1;overflow-y:auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+.libl{list-style:none;margin:0;padding:0}
+.libl .let{font:600 13px Inter,system-ui,sans-serif;color:var(--mute);padding:16px 0 6px;position:sticky;top:0;background:var(--bg)}
+.libl .it{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.libl .it .t{flex:1}
+.libl .it b{display:block;font-weight:500;font-size:16px}
+.libl .it small{color:var(--mute);font-size:13px}
+.chk{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;color:#fff;font-size:14px}
+.it.sel .chk{background:var(--clay);border-color:var(--clay)}
+.libl .cus{color:var(--acc);font-weight:600;gap:12px;padding:14px 0}
+.libl .cus .mus{background:var(--tile);color:var(--acc);font-size:22px}
+.libfoot{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.libfoot .save{width:100%;height:54px;border:0;border-radius:14px;font:700 17px Inter,system-ui,sans-serif;cursor:pointer}
+.dlg{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
+.dlg[hidden]{display:none}
+.dlg form{width:min(360px,100%);background:var(--pop);border:1px solid var(--line);border-radius:20px;padding:20px;animation:up .2s ease}
+.dlg h3{font-size:22px;margin:0 0 2px}
+.dlg p{margin:0 0 16px;color:var(--mute);font-size:14px}
+.steps{display:grid;gap:14px;margin-bottom:18px}
+.steps span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.stp{display:flex;align-items:center;gap:10px}
+.stp button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--c2);color:var(--ink);font-size:22px;cursor:pointer}
+.stp b{min-width:40px;text-align:center;font:500 26px "Source Serif 4",Georgia,serif}
+.reps{display:flex;align-items:center;gap:8px}
+.reps input,.din{height:48px;border-radius:12px;border:1px solid var(--line);background:var(--c2);color:var(--ink);font:600 18px Inter,system-ui,sans-serif;padding:0 12px;width:100%}
+.reps input{width:80px;text-align:center}
+.reps i{font-style:normal;color:var(--mute)}
+.din{display:block;margin-bottom:12px;font-weight:500;font-size:16px}
 .search{position:relative;display:flex;align-items:center;margin-top:12px;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--c1)}
 .search:focus-within{border-color:var(--acc)}
 .search>svg{width:20px;height:20px;margin:0 4px 0 14px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;flex:none}
@@ -293,9 +353,42 @@ main{overflow-y:auto}
     </div>
   </section>
   <section class="page" id="p-training-start"><button class="back" data-go="training" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Training</button><h2 class="ph">Training starten</h2><p>Kommt bald.</p></section>
-  <section class="page" id="p-training-plaene"><button class="back" data-go="training" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Training</button><h2 class="ph">Trainingspläne bearbeiten</h2><p>Kommt bald.</p></section>
+  <section class="page top" id="p-training-plaene"><button class="back" data-go="training" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Training</button>
+    <h2 class="st">Trainingspläne</h2>
+    <ul class="plist" id="pList"></ul>
+    <button class="addbtn" id="newPlan"><span>+</span> Neuer Plan</button>
+  </section>
+  <section class="page top" id="p-training-plan"><button class="back" data-go="training-plaene" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Pläne</button>
+    <div class="ptitle"><input id="planName" aria-label="Name des Plans" maxlength="40"><button class="icb" id="planDel" aria-label="Plan löschen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>
+    <p class="psub" id="planSub"></p>
+    <ul class="exlist" id="exList"></ul>
+    <button class="addbtn" id="addEx"><span>+</span> Übung hinzufügen</button>
+  </section>
   <section class="page" id="p-training-fortschritt"><button class="back" data-go="training" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Training</button><h2 class="ph">Durchschnitt und Fortschritte</h2><p>Kommt bald.</p></section>
 </main>
+<div class="lib" id="lib" hidden role="dialog" aria-label="Übung hinzufügen">
+  <div class="libhead">
+    <div class="libtop"><button class="sback" id="libClose" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><h3>Übung hinzufügen</h3></div>
+    <form class="search" id="libSearch" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="libQ" type="search" placeholder="Übung suchen" autocomplete="off" aria-label="Übung suchen"></form>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="libbody"><ul class="libl" id="libList"></ul></div>
+  <div class="libfoot" id="libFoot" hidden><button class="save" id="libAdd">Hinzufügen</button></div>
+</div>
+<div id="setD" class="dlg" hidden role="dialog" aria-label="Sätze und Wiederholungen"><form id="setF">
+  <h3 id="setN"></h3><p>Sätze und Wiederholungen</p>
+  <div class="steps">
+    <div><span>Sätze</span><div class="stp"><button type="button" data-st="s:-1">−</button><b id="stS">3</b><button type="button" data-st="s:1">+</button></div></div>
+    <div><span>Wiederholungen</span><div class="reps"><input id="stR1" type="number" inputmode="numeric" min="1" max="100" aria-label="Wiederholungen von"><i>–</i><input id="stR2" type="number" inputmode="numeric" min="1" max="100" aria-label="Wiederholungen bis"></div></div>
+  </div>
+  <div class="sbtns"><button type="button" class="cancel" id="setX">Abbrechen</button><button class="save">Speichern</button></div>
+</form></div>
+<div id="cusD" class="dlg" hidden role="dialog" aria-label="Eigene Übung"><form id="cusF">
+  <h3>Eigene Übung</h3><p>Name und Muskelgruppe</p>
+  <input id="cusN" class="din" maxlength="40" placeholder="z. B. Bankdrücken an der Smith-Maschine" required aria-label="Name der Übung">
+  <select id="cusM" class="din" aria-label="Muskelgruppe"></select>
+  <div class="sbtns"><button type="button" class="cancel" id="cusX">Abbrechen</button><button class="save">Erstellen</button></div>
+</form></div>
 <div id="edit" hidden role="dialog" aria-label="Menge bearbeiten"><form id="editF">
   <h3>Menge ändern</h3><p id="editN"></p>
   <div class="row"><input id="editG" type="number" inputmode="decimal" min="1" aria-label="Menge in Gramm"><span>g</span></div>
@@ -752,6 +845,7 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border
   const myVer=document.querySelector('meta[name=app-version]')?.content||'';
   let checking=false;
   const checkUpdate=async()=>{
+    if(document.querySelector('#lib:not([hidden]),.dlg:not([hidden])'))return;
     if(checking||!myVer||location.protocol!=='https:')return;checking=true;
     try{
       const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();
@@ -762,6 +856,94 @@ nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border
   };
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
   setTimeout(checkUpdate,3000);
+
+  /* ---------- Trainingspläne & Übungen ---------- */
+  const MUS=[['Brust','#e5484d'],['Rücken','#4f8cff'],['Schultern','#ff9f1c'],['Bizeps','#b57bff'],['Trizeps','#8b7cf6'],['Beine','#2bb3a3'],['Po','#ff7aa8'],['Waden','#34a853'],['Bauch','#ffb020'],['Cardio','#a6a39a']];
+  const MC=Object.fromEntries(MUS);
+  const EX=`Bankdrücken (Langhantel)|Brust;Schrägbankdrücken (Langhantel)|Brust;Bankdrücken (Kurzhantel)|Brust;Schrägbankdrücken (Kurzhantel)|Brust;Negativbankdrücken|Brust;Brustpresse (Maschine)|Brust;Butterfly (Maschine)|Brust;Kabelzug-Fliegende|Brust;Dips|Brust;Liegestütze|Brust;Klimmzüge|Rücken;Latzug|Rücken;Latzug eng|Rücken;Langhantelrudern|Rücken;Kurzhantelrudern einarmig|Rücken;Kabelrudern sitzend|Rücken;Rudermaschine|Rücken;T-Bar-Rudern|Rücken;Kreuzheben|Rücken;Überzüge am Kabel|Rücken;Hyperextensions|Rücken;Schulterdrücken (Kurzhantel)|Schultern;Military Press|Schultern;Schulterpresse (Maschine)|Schultern;Seitheben (Kurzhantel)|Schultern;Seitheben (Kabel)|Schultern;Reverse Butterfly|Schultern;Face Pulls|Schultern;Frontheben|Schultern;Shrugs|Schultern;Langhantel-Curls|Bizeps;Kurzhantel-Curls|Bizeps;Hammer Curls|Bizeps;SZ-Curls|Bizeps;Konzentrationscurls|Bizeps;Kabel-Curls|Bizeps;Scottcurls|Bizeps;Schrägbank-Curls|Bizeps;Trizepsdrücken am Kabel|Trizeps;Überkopf-Trizepsdrücken (Kabel)|Trizeps;French Press (SZ)|Trizeps;Enges Bankdrücken|Trizeps;Trizeps-Kickbacks|Trizeps;Dips (Maschine)|Trizeps;Kniebeugen|Beine;Frontkniebeugen|Beine;Beinpresse|Beine;Hackenschmidt-Kniebeuge|Beine;Ausfallschritte|Beine;Bulgarian Split Squats|Beine;Beinstrecker|Beine;Beinbeuger liegend|Beine;Beinbeuger sitzend|Beine;Rumänisches Kreuzheben|Beine;Adduktoren-Maschine|Beine;Abduktoren-Maschine|Po;Hip Thrust|Po;Glute Bridge|Po;Kabel-Kickbacks|Po;Wadenheben stehend|Waden;Wadenheben sitzend|Waden;Wadenheben an der Beinpresse|Waden;Crunches|Bauch;Kabel-Crunches|Bauch;Beinheben hängend|Bauch;Plank|Bauch;Russian Twists|Bauch;Ab-Roller|Bauch;Laufband|Cardio;Crosstrainer|Cardio;Fahrrad-Ergometer|Cardio;Stairmaster|Cardio`.split(';').map(x=>{const[n,m]=x.split('|');return{n,m}});
+  const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}};
+  const ss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  const plans=()=>ls('plans',[]),savePlans=p=>ss('plans',p);
+  const allEx=()=>[...EX,...ls('customEx',[])].sort((a,b)=>a.n.localeCompare(b.n,'de'));
+  const abbr=m=>m.slice(0,2);
+  const musTile=m=>`<span class="mus" style="background:${MC[m]||'#a6a39a'}">${esc(abbr(m))}</span>`;
+  let curPlan=null;
+  const arrowSvg='<svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>';
+  const renderPlans=()=>{
+    const ps=plans();
+    $('pList').innerHTML=ps.length?ps.map(p=>`<li data-pid="${esc(p.id)}"><div><b>${esc(p.name)}</b><small>${p.ex.length} ${p.ex.length===1?'Übung':'Übungen'}${p.ex.length?' · '+esc(p.ex.slice(0,3).map(e=>e.n).join(', '))+(p.ex.length>3?' …':''):''}</small></div>${arrowSvg}</li>`).join(''):'<li class="emp">Noch kein Plan. Leg deinen ersten an.</li>';
+  };
+  $('pList').addEventListener('click',e=>{const li=e.target.closest('[data-pid]');if(li){curPlan=li.dataset.pid;location.hash='training-plan'}});
+  $('newPlan').addEventListener('click',()=>{
+    const ps=plans(),id='p'+Date.now();ps.push({id,name:'Plan '+(ps.length+1),ex:[]});savePlans(ps);curPlan=id;location.hash='training-plan';
+    setTimeout(()=>{$('planName').focus();$('planName').select()},150);
+  });
+  const getPlan=()=>plans().find(p=>p.id===curPlan);
+  const updPlan=fn=>{const ps=plans(),p=ps.find(x=>x.id===curPlan);if(!p)return;fn(p);savePlans(ps);renderPlan()};
+  const renderPlan=()=>{
+    const p=getPlan();if(!p){location.hash='training-plaene';return}
+    if(document.activeElement!==$('planName'))$('planName').value=p.name;
+    const sets=p.ex.reduce((a,e)=>a+e.s,0);
+    $('planSub').textContent=p.ex.length?`${p.ex.length} ${p.ex.length===1?'Übung':'Übungen'} · ${sets} Sätze`:'Füge deine erste Übung hinzu.';
+    $('exList').innerHTML=p.ex.map((e,i)=>`<li>${musTile(e.m)}<div class="t"><b>${esc(e.n)}</b><small>${esc(e.m)}</small></div><button class="sr" data-set="${i}" aria-label="Sätze und Wiederholungen ändern">${e.s} × ${e.r1===e.r2?e.r1:e.r1+'–'+e.r2}</button><button class="x2" data-rm="${i}" aria-label="Übung entfernen">✕</button></li>`).join('');
+  };
+  $('planName').addEventListener('input',()=>{const v=$('planName').value.trim();if(v)updPlan(p=>p.name=v)});
+  $('planName').addEventListener('keydown',e=>{if(e.key==='Enter')$('planName').blur()});
+  $('planDel').addEventListener('click',()=>{
+    const b=$('planDel');
+    if(!b.dataset.sure){b.dataset.sure='1';b.style.color='#e5484d';$('planSub').textContent='Nochmal tippen, um den Plan zu löschen.';setTimeout(()=>{delete b.dataset.sure;b.style.color='';renderPlan()},3000);return}
+    savePlans(plans().filter(p=>p.id!==curPlan));curPlan=null;location.hash='training-plaene';
+  });
+  let setI=-1,stS=3;
+  $('exList').addEventListener('click',e=>{
+    const rm=e.target.closest('[data-rm]'),st=e.target.closest('[data-set]');
+    if(rm){updPlan(p=>p.ex.splice(+rm.dataset.rm,1));return}
+    if(st){setI=+st.dataset.set;const x=getPlan().ex[setI];$('setN').textContent=x.n;stS=x.s;$('stS').textContent=stS;$('stR1').value=x.r1;$('stR2').value=x.r2;$('setD').hidden=false}
+  });
+  document.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{stS=Math.min(10,Math.max(1,stS+Number(b.dataset.st.split(':')[1])));$('stS').textContent=stS}));
+  $('setX').addEventListener('click',()=>{$('setD').hidden=true});
+  $('setF').addEventListener('submit',e=>{
+    e.preventDefault();let a=Math.max(1,Number($('stR1').value)||8),b=Math.max(1,Number($('stR2').value)||a);if(b<a)[a,b]=[b,a];
+    updPlan(p=>Object.assign(p.ex[setI],{s:stS,r1:a,r2:b}));$('setD').hidden=true;
+  });
+  // Übungs-Bibliothek
+  let mf='Alle',sel=[];
+  $('chips').innerHTML=['Alle',...MUS.map(m=>m[0])].map(m=>`<button data-mf="${m}"${m==='Alle'?' class="on"':''}>${m}</button>`).join('');
+  $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-mf]');if(!b)return;mf=b.dataset.mf;document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));renderLib()});
+  const renderLib=()=>{
+    const q=$('libQ').value.trim().toLowerCase();
+    const list=allEx().filter(x=>(mf==='Alle'||x.m===mf)&&(!q||x.n.toLowerCase().includes(q)||x.m.toLowerCase().includes(q)));
+    let h='<li class="it cus" id="cusOpen"><span class="mus">+</span><div class="t">Eigene Übung erstellen</div></li>',L='';
+    list.forEach(x=>{const l=x.n[0].toUpperCase();if(l!==L){L=l;h+=`<li class="let">${esc(l)}</li>`}
+      const on=sel.some(y=>y.n===x.n);h+=`<li class="it${on?' sel':''}" data-ex="${esc(x.n)}" data-m="${esc(x.m)}">${musTile(x.m)}<div class="t"><b>${esc(x.n)}</b><small>${esc(x.m)}</small></div><span class="chk">${on?'✓':''}</span></li>`});
+    if(!list.length)h+='<li class="let">Keine Übung gefunden</li>';
+    $('libList').innerHTML=h;
+    $('libFoot').hidden=!sel.length;$('libAdd').textContent=sel.length===1?'1 Übung hinzufügen':`${sel.length} Übungen hinzufügen`;
+  };
+  $('libQ').addEventListener('input',renderLib);
+  $('libSearch').addEventListener('submit',e=>{e.preventDefault();$('libQ').blur()});
+  $('libList').addEventListener('click',e=>{
+    if(e.target.closest('#cusOpen')){$('cusM').innerHTML=MUS.map(m=>`<option${m[0]===(mf==='Alle'?'Brust':mf)?' selected':''}>${m[0]}</option>`).join('');$('cusN').value=$('libQ').value;$('cusD').hidden=false;$('cusN').focus();return}
+    const it=e.target.closest('[data-ex]');if(!it)return;const n=it.dataset.ex,m=it.dataset.m;
+    sel=sel.some(y=>y.n===n)?sel.filter(y=>y.n!==n):[...sel,{n,m}];renderLib();
+  });
+  $('cusX').addEventListener('click',()=>{$('cusD').hidden=true});
+  $('cusF').addEventListener('submit',e=>{
+    e.preventDefault();const n=$('cusN').value.trim(),m=$('cusM').value;if(!n)return;
+    const c=ls('customEx',[]);if(!allEx().some(x=>x.n.toLowerCase()===n.toLowerCase())){c.push({n,m});ss('customEx',c)}
+    sel=[...sel.filter(y=>y.n!==n),{n,m}];$('cusD').hidden=true;$('libQ').value='';renderLib();
+  });
+  const openLib=()=>{sel=[];mf='Alle';$('libQ').value='';document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x.dataset.mf==='Alle'));renderLib();$('lib').hidden=false;$('lib').querySelector('.libbody').scrollTop=0};
+  const closeLib=()=>{$('lib').hidden=true;$('libQ').blur()};
+  $('addEx').addEventListener('click',openLib);
+  $('libClose').addEventListener('click',closeLib);
+  $('libAdd').addEventListener('click',()=>{updPlan(p=>sel.forEach(x=>p.ex.push({n:x.n,m:x.m,s:3,r1:8,r2:12})));closeLib()});
+  const tRoute=()=>{
+    if(location.hash==='#training-plaene')renderPlans();
+    if(location.hash==='#training-plan'){if(!curPlan){location.hash='training-plaene';return}renderPlan()}
+    else closeLib();
+  };
+  addEventListener('hashchange',tRoute);tRoute();
   render();checkGoal();
 }
 </script>
